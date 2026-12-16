@@ -1,45 +1,26 @@
 @import "tailwindcss";
 
-:root {
+/* Theme tokens. Each becomes a Tailwind utility (bg-note, text-ink...)
+   and a CSS variable (var(--color-note)) for CSS modules. */
+@theme {
   --color-bg: #fff4e3;
-  --color-text: #232220;
+  --color-ink: #232220;
   --color-note: #5b96d1;
   --color-warning: #e17383;
   --color-success: #73ffc2;
-  --background: var(--color-bg);
-  --foreground: var(--color-text);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-averia);
-}
-
-* {
-  box-sizing: border-box;
+  --font-serif: var(--font-averia), Georgia, serif;
 }
 
 html {
-  min-width: 320px;
-  min-height: 100%;
+  font-size: 16px;
   background: var(--color-bg);
 }
 
 body {
-  min-height: 100vh;
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-averia), Georgia, serif;
-  font-size: 16px;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  color: inherit;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  -webkit-tap-highlight-color: transparent;
 }

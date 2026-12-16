@@ -1,0 +1,13 @@
+.tab {
+  font-size: 1.5rem;
+}
+
+.caret {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 160ms ease;
+}
+
+.open {
+  transform: rotate(180deg);
+}

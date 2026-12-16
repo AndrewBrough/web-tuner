@@ -1,0 +1,38 @@
+/** Horizontal distance between two semitones on the scale. */
+export const PX_PER_SEMITONE = 80;
+
+/** Range drawn on the scale: E1 to E5, well beyond guitar range. */
+export const MIN_MIDI = 28;
+export const MAX_MIDI = 76;
+
+/** How close to the edge the focused note pins, in px. Matches .left/.right. */
+export const PIN_INSET = 40;
+
+/** X position of a (fractional) MIDI note along the scale strip. */
+export function xForMidi(midi: number) {
+  return (midi - MIN_MIDI) * PX_PER_SEMITONE;
+}
+
+/** Tick positions every half semitone; whole semitones are major ticks. */
+export const TICKS = Array.from(
+  { length: (MAX_MIDI - MIN_MIDI) * 2 + 1 },
+  (_, step) => ({ midi: MIN_MIDI + step / 2, major: step % 2 === 0 }),
+);
+
+export type PinSide = "left" | "right" | null;
+
+/** Which edge, if any, a note at screen position x should pin to. */
+export function pinSideFor(x: number, width: number): PinSide {
+  if (x < PIN_INSET) return "left";
+  if (x > width - PIN_INSET) return "right";
+  return null;
+}
+
+/** Labels closer than this to the pinned note are hidden so they don't overlap. */
+const LABEL_CLEARANCE = 64;
+
+export function overlapsPin(x: number, side: PinSide, width: number) {
+  if (!side) return false;
+  const pinX = side === "left" ? PIN_INSET : width - PIN_INSET;
+  return Math.abs(x - pinX) < LABEL_CLEARANCE;
+}

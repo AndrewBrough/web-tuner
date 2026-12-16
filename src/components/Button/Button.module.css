@@ -1,0 +1,30 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  padding: 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-note);
+  outline-offset: 2px;
+}
+
+.plain:hover {
+  background: color-mix(in srgb, var(--color-note) 12%, transparent);
+}
+
+.filled {
+  background: color-mix(in srgb, var(--color-note) 30%, transparent);
+}
