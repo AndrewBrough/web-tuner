@@ -10,7 +10,7 @@ import { FrequencyReadout } from "./FrequencyReadout";
 import { MicPrompt } from "./MicPrompt";
 import { PitchScale } from "./PitchScale/PitchScale";
 import { StringRow } from "./StringRow";
-import { SHOW_DEMO_SLIDER, useFrequencySource } from "./useFrequencySource";
+import { useFrequencySource } from "./useFrequencySource";
 
 /** Tuner screen: owns state and lays out the page sections. */
 export function Tuner() {
@@ -33,7 +33,7 @@ export function Tuner() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center overflow-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      {SHOW_DEMO_SLIDER && (
+      {source.showDemo && (
         <DemoPitchSlider
           value={source.demoFrequency}
           onChange={source.setDemoFrequency}
