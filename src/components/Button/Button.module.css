@@ -28,3 +28,11 @@
 .filled {
   background: color-mix(in srgb, var(--color-note) 30%, transparent);
 }
+
+.md {
+  font-size: 1rem;
+}
+
+.lg {
+  font-size: 1.5rem;
+}

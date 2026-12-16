@@ -7,19 +7,23 @@ import { centsBetween, IN_TUNE_CENTS } from "@/lib/music";
 import { findTuning, TUNINGS } from "@/lib/tunings";
 import { DemoPitchSlider } from "./DemoPitchSlider";
 import { FrequencyReadout } from "./FrequencyReadout";
+import { MicPrompt } from "./MicPrompt";
 import { PitchScale } from "./PitchScale/PitchScale";
 import { StringRow } from "./StringRow";
+import { SHOW_DEMO_SLIDER, useFrequencySource } from "./useFrequencySource";
 
 /** Tuner screen: owns state and lays out the page sections. */
 export function Tuner() {
   const [tuningId, setTuningId] = useState(TUNINGS[0].id);
   const [focusedIndex, setFocusedIndex] = useState(5);
-  const [frequency, setFrequency] = useState(305.1);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const tuning = findTuning(tuningId);
   const target = tuning.strings[focusedIndex];
+  const source = useFrequencySource(target.frequency);
+  const { frequency, hearing } = source;
   const inTune =
+    hearing &&
     Math.abs(centsBetween(frequency, target.frequency)) <= IN_TUNE_CENTS;
 
   function selectTuning(id: string) {
@@ -29,8 +33,14 @@ export function Tuner() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center overflow-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      <DemoPitchSlider value={frequency} onChange={setFrequency} />
-      <FrequencyReadout frequency={frequency} />
+      {SHOW_DEMO_SLIDER && (
+        <DemoPitchSlider
+          value={source.demoFrequency}
+          onChange={source.setDemoFrequency}
+        />
+      )}
+      <FrequencyReadout frequency={frequency} dimmed={!hearing} />
+      <MicPrompt status={source.mic.status} onStart={source.mic.start} />
       <PitchScale
         frequency={frequency}
         strings={tuning.strings}

@@ -11,7 +11,7 @@ type TuningTabProps = {
 export function TuningTab({ name, open, onClick }: TuningTabProps) {
   return (
     <Button
-      className={styles.tab}
+      size="lg"
       onClick={onClick}
       aria-haspopup="dialog"
       aria-expanded={open}

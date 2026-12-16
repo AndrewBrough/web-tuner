@@ -4,16 +4,18 @@ import styles from "./Button.module.css";
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** "filled" adds the note-colour background, e.g. for a selected item. */
   variant?: "plain" | "filled";
+  size?: "md" | "lg";
 };
 
 /** Rounded pill button that grows with its content. */
 export function Button({
   variant = "plain",
+  size = "md",
   type = "button",
   className,
   ...props
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], className]
+  const classes = [styles.button, styles[variant], styles[size], className]
     .filter(Boolean)
     .join(" ");
 

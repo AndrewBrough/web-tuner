@@ -52,7 +52,7 @@ export function TuningMenu({
           return (
             <li key={option.id}>
               <Button
-                className={styles.option}
+                size="lg"
                 variant={selected ? "filled" : "plain"}
                 aria-current={selected || undefined}
                 autoFocus={selected}
