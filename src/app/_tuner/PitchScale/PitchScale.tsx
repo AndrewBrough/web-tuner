@@ -44,7 +44,7 @@ export function PitchScale({
       <div
         className={styles.strip}
         style={{
-          transform: `translateX(${offset}px)`,
+          transform: `translate3d(${offset}px, 0, 0)`,
           visibility: width ? "visible" : "hidden",
         }}
       >

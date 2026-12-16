@@ -29,6 +29,16 @@ export async function openMicInput(windowSize: number): Promise<MicInput> {
     throw error;
   }
 
+  // iOS may suspend or interrupt the context (permission prompt, calls,
+  // Siri). Keep nudging it back to running while the mic is open.
+  const keepRunning = () => {
+    if (context.state !== "running" && context.state !== "closed") {
+      void context.resume();
+    }
+  };
+  context.addEventListener("statechange", keepRunning);
+  keepRunning();
+
   const source = context.createMediaStreamSource(stream);
   // Cut rumble below the low E and hiss well above the high E's harmonics.
   const highPass = new BiquadFilterNode(context, {
@@ -47,6 +57,7 @@ export async function openMicInput(windowSize: number): Promise<MicInput> {
     analyser,
     sampleRate: context.sampleRate,
     close() {
+      context.removeEventListener("statechange", keepRunning);
       stream.getTracks().forEach((track) => track.stop());
       void context.close();
     },

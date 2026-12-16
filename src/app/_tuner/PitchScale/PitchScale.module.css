@@ -10,7 +10,6 @@
 .strip {
   position: absolute;
   inset: 0 auto 0 0;
-  transition: transform 120ms linear;
   will-change: transform;
 }
 

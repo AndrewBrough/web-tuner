@@ -13,8 +13,8 @@ export const PITCH = {
   minClarity: 0.9,
   /** Readings in the median filter; higher is steadier but slower. */
   medianWindow: 5,
-  /** Fraction of the gap closed each frame; higher is snappier. */
-  smoothing: 0.3,
+  /** Glide time constant (ms); lower is snappier, higher is steadier. */
+  smoothingMs: 60,
   /** Jumps bigger than this (cents) snap instead of gliding, e.g. a new string. */
   snapCents: 60,
   /** How long to keep showing the last note after the sound stops (ms). */
@@ -47,6 +47,7 @@ export function createPitchTracker() {
   const recent: number[] = [];
   let smoothed: number | null = null;
   let lastHeardAt = -Infinity;
+  let lastUpdateAt = 0;
 
   return function push(detected: number | null, now: number): PitchReading {
     if (detected === null) {
@@ -55,7 +56,9 @@ export function createPitchTracker() {
       return { frequency: smoothed, hearing };
     }
 
+    const elapsed = Math.min(now - lastUpdateAt, 250);
     lastHeardAt = now;
+    lastUpdateAt = now;
     recent.push(detected);
     if (recent.length > PITCH.medianWindow) recent.shift();
 
@@ -65,7 +68,7 @@ export function createPitchTracker() {
     smoothed =
       Math.abs(gap) > PITCH.snapCents || smoothed === null
         ? target
-        : smoothed * 2 ** ((gap * PITCH.smoothing) / 1200);
+        : smoothed * 2 ** ((gap * (1 - Math.exp(-elapsed / PITCH.smoothingMs))) / 1200);
 
     return { frequency: smoothed, hearing: true };
   };
