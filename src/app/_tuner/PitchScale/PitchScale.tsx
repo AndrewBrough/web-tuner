@@ -37,6 +37,10 @@ export function PitchScale({
       className={styles.scale}
       aria-label={`Pitch scale, target ${noteName(focused.midi)}`}
     >
+      <span
+        className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
+        aria-hidden="true"
+      />
       <div
         className={styles.strip}
         style={{
@@ -62,10 +66,6 @@ export function PitchScale({
           );
         })}
       </div>
-      <span
-        className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
-        aria-hidden="true"
-      />
       {pinSide && (
         <ScaleNoteLabel guitarString={focused} focused pinned={pinSide} />
       )}
