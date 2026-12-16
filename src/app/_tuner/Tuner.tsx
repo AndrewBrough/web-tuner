@@ -39,14 +39,15 @@ export function Tuner() {
           onChange={source.setDemoFrequency}
         />
       )}
-      <FrequencyReadout frequency={frequency} dimmed={!hearing} />
-      <PitchScale
-        frequency={frequency}
-        strings={tuning.strings}
-        focusedIndex={focusedIndex}
-        inTune={inTune}
-      />
-      <div className="flex-1" />
+      <div className="flex w-full flex-1 flex-col items-center justify-center pt-6">
+        <FrequencyReadout frequency={frequency} dimmed={!hearing} />
+        <PitchScale
+          frequency={frequency}
+          strings={tuning.strings}
+          focusedIndex={focusedIndex}
+          inTune={inTune}
+        />
+      </div>
       <MicPrompt status={source.mic.status} onStart={source.mic.start} />
       <StringRow
         strings={tuning.strings}
