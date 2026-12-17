@@ -1,8 +1,5 @@
-/**
- * Horizontal distance between two semitones on the scale. Kept tight so
- * neighbouring notes are visible together while tuning.
- */
-export const PX_PER_SEMITONE = 48;
+/** Horizontal distance between two semitones on the scale. */
+export const PX_PER_SEMITONE = 80;
 
 /** Range drawn on the scale: E1 to E5, well beyond guitar range. */
 export const MIN_MIDI = 28;

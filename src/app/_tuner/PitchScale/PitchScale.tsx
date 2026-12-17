@@ -4,7 +4,6 @@ import { useElementWidth } from "@/hooks/useElementWidth";
 import { midiForFrequency, noteName } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
-import { ScaleOuterNotes } from "./ScaleOuterNotes";
 import { ScaleTicks } from "./ScaleTicks";
 import { overlapsPin, pinSideFor, xForMidi } from "./scaleGeometry";
 import styles from "./PitchScale.module.css";
@@ -50,12 +49,6 @@ export function PitchScale({
         }}
       >
         <ScaleTicks />
-        <ScaleOuterNotes
-          strings={strings}
-          offset={offset}
-          width={width}
-          pinSide={pinSide}
-        />
         {strings.map((guitarString, index) => {
           const x = xForMidi(guitarString.midi);
           const hidden =
