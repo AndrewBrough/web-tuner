@@ -21,6 +21,16 @@
 .stop {
   position: relative;
   isolation: isolate;
+  /* Same springy pop as tapping a note on the pitch scale. */
+  transition:
+    background-color 160ms ease,
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.go:active:not(:disabled),
+.stop:active {
+  transform: scale(0.9);
+  transition-duration: 160ms, 90ms;
 }
 
 .button:focus-visible {
@@ -60,6 +70,16 @@
 @media (prefers-reduced-motion: reduce) {
   .go::before {
     animation: none;
+  }
+
+  .go,
+  .stop {
+    transition: background-color 160ms ease;
+  }
+
+  .go:active:not(:disabled),
+  .stop:active {
+    transform: none;
   }
 }
 
