@@ -1,4 +1,4 @@
-import { formatHz, noteLetter, noteOctave } from "@/lib/music";
+import { formatHz, noteLetter, noteName, noteOctave } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 import styles from "./PitchScale.module.css";
 
@@ -7,17 +7,22 @@ type ScaleNoteLabelProps = {
   focused: boolean;
   /** Notes the current tuning uses are large; the rest are faded. */
   inTuning: boolean;
+  /** True while this note's tapped sound is ringing. */
+  playing: boolean;
+  onPlay: (midi: number) => void;
   /** Left position on the strip; omit when pinned. */
   x?: number;
   pinned?: "left" | "right";
   hidden?: boolean;
 };
 
-/** A string's note and octave with its real frequency underneath. */
+/** A tappable note and octave with its real frequency underneath. */
 export function ScaleNoteLabel({
   guitarString,
   focused,
   inTuning,
+  playing,
+  onPlay,
   x,
   pinned,
   hidden,
@@ -26,6 +31,7 @@ export function ScaleNoteLabel({
     styles.label,
     inTuning ? styles.tuning : styles.offTuning,
     focused && styles.focused,
+    playing && styles.playing,
     pinned && styles[pinned],
     hidden && styles.hidden,
   ]
@@ -33,7 +39,15 @@ export function ScaleNoteLabel({
     .join(" ");
 
   return (
-    <span className={classes} style={x === undefined ? undefined : { left: x }}>
+    <button
+      type="button"
+      className={classes}
+      style={x === undefined ? undefined : { left: x }}
+      aria-label={`Play ${noteName(guitarString.midi)}`}
+      aria-pressed={playing}
+      tabIndex={hidden ? -1 : undefined}
+      onClick={() => onPlay(guitarString.midi)}
+    >
       <span className={styles.letter}>
         <span>
           {noteLetter(guitarString.midi)}
@@ -41,6 +55,6 @@ export function ScaleNoteLabel({
         </span>
       </span>
       <span className={styles.hz}>{formatHz(guitarString.frequency)}</span>
-    </span>
+    </button>
   );
 }

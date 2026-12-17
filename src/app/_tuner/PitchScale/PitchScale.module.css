@@ -57,17 +57,101 @@
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   white-space: nowrap;
+  cursor: pointer;
   transform: translateX(-50%);
+  touch-action: manipulation;
 }
 
+.label:focus-visible {
+  outline: none;
+}
+
+.label:focus-visible .letter {
+  outline: 3px solid var(--color-note);
+  outline-offset: 2px;
+}
+
+/* Springy ease that overshoots a little, for a friendly bounce. */
 .letter {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: 3.75rem;
   height: 3.75rem;
   border-radius: 50%;
   font-size: 1.25rem;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* The green circle behind a playing note; it pulses on its own so the
+   letter stays still. */
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-success) 30%, transparent);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease;
+}
+
+/* Tap down: the note pops smaller. */
+.label:active .letter {
+  transform: scale(0.85);
+  transition-duration: 90ms;
+}
+
+/* While ringing: bounce up a size and pulse the green circle. */
+.playing .letter {
+  transform: scale(1.15);
+  transition-duration: 480ms;
+}
+
+.playing.label:active .letter {
+  transform: scale(0.85);
+  transition-duration: 90ms;
+}
+
+.playing .letter::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.92);
+  }
+  to {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .letter::before {
+    transition: none;
+  }
+
+  .label:active .letter,
+  .playing .letter {
+    transform: none;
+  }
+
+  .playing .letter::before {
+    animation: none;
+  }
 }
 
 .octave {
@@ -82,6 +166,12 @@
 /* Notes outside the current tuning sit back so the strings stand out. */
 .offTuning {
   opacity: 0.55;
+  transition: opacity 240ms ease;
+}
+
+/* A tapped note comes forward while it rings. */
+.offTuning.playing {
+  opacity: 1;
 }
 
 .tuning .letter {
@@ -96,6 +186,11 @@
 /* Only the selected string gets the blue circle. */
 .focused .letter {
   background: color-mix(in srgb, var(--color-note) 30%, transparent);
+}
+
+/* Green takes over from blue while the focused note is ringing. */
+.focused.playing .letter {
+  background: transparent;
 }
 
 .left {

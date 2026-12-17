@@ -1,3 +1,6 @@
+import { getAudioContext, setAudioSession } from "./audioContext";
+import { setMicOpen } from "./notePlayer";
+
 export interface MicInput {
   analyser: AnalyserNode;
   sampleRate: number;
@@ -9,8 +12,9 @@ export interface MicInput {
  * Call from a tap handler: iOS only allows audio to start after a gesture.
  */
 export async function openMicInput(windowSize: number): Promise<MicInput> {
-  // Create the context before any await so it counts as part of the tap.
-  const context = new AudioContext();
+  // Start the context before any await so it counts as part of the tap.
+  setAudioSession("play-and-record");
+  const context = getAudioContext();
   const resumed = context.resume();
 
   let stream: MediaStream;
@@ -25,7 +29,7 @@ export async function openMicInput(windowSize: number): Promise<MicInput> {
     });
     await resumed;
   } catch (error) {
-    void context.close();
+    setAudioSession("auto");
     throw error;
   }
 
@@ -53,14 +57,17 @@ export async function openMicInput(windowSize: number): Promise<MicInput> {
   const analyser = new AnalyserNode(context, { fftSize: windowSize });
 
   source.connect(highPass).connect(lowPass).connect(analyser);
+  setMicOpen(true);
 
   return {
     analyser,
     sampleRate: context.sampleRate,
     close() {
       context.removeEventListener("statechange", keepRunning);
+      source.disconnect();
       stream.getTracks().forEach((track) => track.stop());
-      void context.close();
+      setMicOpen(false);
+      setAudioSession("auto");
     },
   };
 }

@@ -3,6 +3,7 @@
 import { PitchDetector } from "pitchy";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { openMicInput } from "@/lib/micInput";
+import { isNoteSounding } from "@/lib/notePlayer";
 import {
   createPitchTracker,
   isUsableReading,
@@ -58,7 +59,10 @@ export function usePitch() {
     const tick = () => {
       input.analyser.getFloatTimeDomainData(samples);
       const [pitch, clarity] = detector.findPitch(samples, input.sampleRate);
-      const next = track(isUsableReading(pitch, clarity) ? pitch : null, performance.now());
+      const now = performance.now();
+      // Don't let the tuner hear the note the user just tapped.
+      const heard = isUsableReading(pitch, clarity) && !isNoteSounding(now);
+      const next = track(heard ? pitch : null, now);
       // Only re-render when something visible changed.
       setReading((prev) =>
         prev.frequency === next.frequency && prev.hearing === next.hearing ? prev : next,
