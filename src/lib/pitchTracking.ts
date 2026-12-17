@@ -4,8 +4,8 @@ import { centsBetween } from "./music";
 export const PITCH = {
   /** Samples per analysis window. 4096 at 48 kHz is about 85 ms. */
   windowSize: 4096,
-  /** Ignore detections outside this range (Hz). */
-  minHz: 60,
+  /** Ignore detections outside this range (Hz). Low end leaves room for G1 (49 Hz). */
+  minHz: 45,
   maxHz: 1000,
   /** Reject frames quieter than this (dB relative to full scale). */
   minVolumeDb: -45,

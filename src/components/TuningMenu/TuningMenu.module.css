@@ -1,9 +1,11 @@
 .menu {
+  max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--color-ink);
+  overflow-y: auto;
 }
 
 .menu::backdrop {
@@ -19,4 +21,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.create {
+  font-style: italic;
 }

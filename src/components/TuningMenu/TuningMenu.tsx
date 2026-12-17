@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useModalDialog } from "@/hooks/useModalDialog";
 import { Button } from "../Button/Button";
 import styles from "./TuningMenu.module.css";
 
@@ -12,6 +12,8 @@ type TuningMenuProps = {
   selectedId: string;
   onSelect: (id: string) => void;
   onClose: () => void;
+  /** Shows a "Custom tuning" item at the top of the list. */
+  onCreate?: () => void;
 };
 
 /**
@@ -24,15 +26,9 @@ export function TuningMenu({
   selectedId,
   onSelect,
   onClose,
+  onCreate,
 }: TuningMenuProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  const dialogRef = useModalDialog(open);
 
   return (
     <dialog
@@ -46,6 +42,13 @@ export function TuningMenu({
       }}
     >
       <ul className={styles.list}>
+        {onCreate && (
+          <li>
+            <Button size="lg" className={styles.create} onClick={onCreate}>
+              + Custom tuning
+            </Button>
+          </li>
+        )}
         {options.map((option) => {
           const selected = option.id === selectedId;
 

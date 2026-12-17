@@ -40,10 +40,11 @@ export async function openMicInput(windowSize: number): Promise<MicInput> {
   keepRunning();
 
   const source = context.createMediaStreamSource(stream);
-  // Cut rumble below the low E and hiss well above the high E's harmonics.
+  // Cut rumble below a baritone's low G1 (49 Hz) and hiss well above the
+  // highest string's harmonics.
   const highPass = new BiquadFilterNode(context, {
     type: "highpass",
-    frequency: 60,
+    frequency: 40,
   });
   const lowPass = new BiquadFilterNode(context, {
     type: "lowpass",
