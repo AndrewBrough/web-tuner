@@ -69,19 +69,18 @@ export function NameTuningModal({
           placeholder={`e.g. ${defaultName}`}
           autoComplete="off"
           aria-invalid={showWarning || undefined}
-          aria-describedby={warningId}
+          aria-describedby={showWarning ? warningId : undefined}
           // Selected on focus so typing replaces the default name.
           onFocus={(event) => event.target.select()}
           onChange={(event) => setDraft(event.target.value)}
         />
       </label>
-      <p
-        id={warningId}
-        className="m-0 -mt-2 min-h-5 text-sm text-warning"
-        aria-live="polite"
-      >
-        {showWarning && `There's already a tuning called “${trimmed}”.`}
-      </p>
+      {/* Only rendered with a message, so it leaves no gap otherwise. */}
+      {showWarning && (
+        <p id={warningId} className="m-0 -mt-2 text-sm text-warning" role="alert">
+          There&apos;s already a tuning called “{trimmed}”.
+        </p>
+      )}
       {baseOptions && baseId && (
         <BaseTuningField
           options={baseOptions}
