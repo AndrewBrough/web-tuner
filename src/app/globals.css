@@ -10,6 +10,9 @@
   /* Dims the page behind a modal. Stays dark in both themes. */
   --color-scrim: #2322208c;
   --color-note: #5b96d1;
+  /* Behind selected/filled buttons and focused notes: a shade of bg,
+     darker in light, lighter in dark. */
+  --color-fill: #f0dcbd;
   --color-warning: #e17383;
   --color-success: #73ffc2;
   --font-serif: var(--font-averia), Georgia, serif;
@@ -23,6 +26,7 @@
   --color-ink-muted: #fff4e38c;
   /* Darker than the dark bg so the page still visibly dims. */
   --color-scrim: #0d0c0bb3;
+  --color-fill: #3d3b37;
   color-scheme: dark;
 }
 

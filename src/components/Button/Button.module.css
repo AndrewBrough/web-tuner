@@ -39,11 +39,11 @@
 }
 
 .plain:hover {
-  background: color-mix(in srgb, var(--color-note) 12%, transparent);
+  background: color-mix(in srgb, var(--color-fill) 50%, transparent);
 }
 
 .filled {
-  background: color-mix(in srgb, var(--color-note) 30%, transparent);
+  background: var(--color-fill);
 }
 
 .stop {

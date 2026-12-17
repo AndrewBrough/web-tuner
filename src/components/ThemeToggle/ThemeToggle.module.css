@@ -14,7 +14,7 @@
 }
 
 .toggle:hover {
-  background: color-mix(in srgb, var(--color-note) 12%, transparent);
+  background: color-mix(in srgb, var(--color-fill) 50%, transparent);
 }
 
 .toggle:focus-visible {

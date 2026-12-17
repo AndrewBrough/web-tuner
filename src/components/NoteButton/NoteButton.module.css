@@ -21,7 +21,7 @@
 }
 
 .focused {
-  background: color-mix(in srgb, var(--color-note) 30%, transparent);
+  background: var(--color-fill);
 }
 
 .octave {

@@ -3,7 +3,7 @@ import styles from "./Button.module.css";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /**
-   * "filled" adds the note-colour background, e.g. for a selected item.
+   * "filled" adds the fill-colour background, e.g. for a selected item.
    * "go" pulses a success-green background; "stop" is warning red.
    */
   variant?: "plain" | "filled" | "go" | "stop";

@@ -182,12 +182,12 @@
   font-size: 1.25rem;
 }
 
-/* Only the selected string gets the blue circle. */
+/* Only the selected string gets the fill circle. */
 .focused .letter {
-  background: color-mix(in srgb, var(--color-note) 30%, transparent);
+  background: var(--color-fill);
 }
 
-/* Green takes over from blue while the focused note is ringing. */
+/* Green takes over from the fill while the focused note is ringing. */
 .focused.playing .letter {
   background: transparent;
 }
