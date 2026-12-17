@@ -5,6 +5,8 @@
 @theme {
   --color-bg: #fff4e3;
   --color-ink: #232220;
+  /* Ink at 55%: secondary text and dividers. */
+  --color-ink-muted: #2322208c;
   --color-note: #5b96d1;
   --color-warning: #e17383;
   --color-success: #73ffc2;

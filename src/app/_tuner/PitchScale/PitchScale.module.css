@@ -164,13 +164,13 @@
 
 /* Notes outside the current tuning sit back so the strings stand out. */
 .offTuning {
-  opacity: 0.55;
-  transition: opacity 240ms ease;
+  color: var(--color-ink-muted);
+  transition: color 240ms ease;
 }
 
 /* A tapped note comes forward while it rings. */
 .offTuning.playing {
-  opacity: 1;
+  color: var(--color-ink);
 }
 
 .tuning .letter {

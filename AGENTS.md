@@ -21,6 +21,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - TypeScript React. Pages use shared UI components from `src/components/<Name>/` where it makes sense; anything specific to one page lives in a private folder next to it (e.g. `src/app/_tuner/`).
 - Components aim for 100 lines or fewer. Stretch to 120, or 150 in extreme cases, otherwise split.
 - Styling: Tailwind utilities for layout, one CSS module per component for its visuals. Use rem sizes from the 16px base.
-- Colours only come from the theme tokens in `src/app/globals.css` (`bg`, `ink`, `note`, `warning`, `success`). Use them as Tailwind classes (`bg-note`) or CSS variables (`var(--color-note)`). Don't hardcode other colours.
+- Colours only come from the theme tokens in `src/app/globals.css` (`bg`, `ink`, `ink-muted`, `note`, `warning`, `success`). Use them as Tailwind classes (`bg-note`) or CSS variables (`var(--color-note)`). Don't hardcode other colours.
 - Music maths lives in `src/lib/music.ts`, tuning data in `src/lib/tunings.ts`.
 - The design reference is the 1080x1920 Figma mockup (3x a 360px wide phone). The plan is in `docs/plan.md`.
