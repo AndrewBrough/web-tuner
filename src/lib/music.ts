@@ -14,7 +14,7 @@ export const NOTE_NAMES = [
 ] as const;
 
 /** How far from the target note still counts as in tune, in cents. */
-export const IN_TUNE_CENTS = 5;
+export const IN_TUNE_CENTS = 10;
 
 export function frequencyForMidi(midi: number) {
   return 440 * 2 ** ((midi - 69) / 12);

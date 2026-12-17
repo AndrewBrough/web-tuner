@@ -34,7 +34,7 @@ A mobile-first Next.js single page app that listens to the microphone and helps 
 ### 3. Real mic pitch detection
 - Microphone permission flow.
 - Pitch detection tuned for guitar range (about 70 to 400 Hz), with smoothing so the scale doesn't jitter.
-- Centre line uses the warning colour until the pitch is within ±5 cents of the focused note (adjustable), then turns success.
+- Centre line uses the warning colour until the pitch is within ±10 cents of the focused note (adjustable), then turns success.
 
 ### 4. Polish and deploy
 - Test on a real phone.
