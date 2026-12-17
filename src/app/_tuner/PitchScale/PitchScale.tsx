@@ -30,6 +30,7 @@ export function PitchScale({
   const offset = width / 2 - xForMidi(midiForFrequency(frequency));
   const focused = strings[focusedIndex];
   const pinSide = pinSideFor(xForMidi(focused.midi) + offset, width);
+  const tuningMidis = new Set(strings.map((guitarString) => guitarString.midi));
 
   return (
     <section
@@ -61,6 +62,7 @@ export function PitchScale({
               key={note.midi}
               guitarString={note}
               focused={isFocused}
+              inTuning={tuningMidis.has(note.midi)}
               hidden={hidden}
               x={x}
             />
@@ -68,7 +70,12 @@ export function PitchScale({
         })}
       </div>
       {pinSide && (
-        <ScaleNoteLabel guitarString={focused} focused pinned={pinSide} />
+        <ScaleNoteLabel
+          guitarString={focused}
+          focused
+          inTuning
+          pinned={pinSide}
+        />
       )}
     </section>
   );

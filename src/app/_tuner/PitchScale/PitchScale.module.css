@@ -79,14 +79,23 @@
   font-size: 0.875rem;
 }
 
-.focused .letter {
-  background: color-mix(in srgb, var(--color-note) 30%, transparent);
+/* Notes outside the current tuning sit back so the strings stand out. */
+.offTuning {
+  opacity: 0.55;
+}
+
+.tuning .letter {
   font-size: 2.5rem;
   font-weight: 700;
 }
 
-.focused .hz {
+.tuning .hz {
   font-size: 1.25rem;
+}
+
+/* Only the selected string gets the blue circle. */
+.focused .letter {
+  background: color-mix(in srgb, var(--color-note) 30%, transparent);
 }
 
 .left {

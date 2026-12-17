@@ -5,6 +5,8 @@ import styles from "./PitchScale.module.css";
 type ScaleNoteLabelProps = {
   guitarString: GuitarString;
   focused: boolean;
+  /** Notes the current tuning uses are large; the rest are faded. */
+  inTuning: boolean;
   /** Left position on the strip; omit when pinned. */
   x?: number;
   pinned?: "left" | "right";
@@ -15,12 +17,14 @@ type ScaleNoteLabelProps = {
 export function ScaleNoteLabel({
   guitarString,
   focused,
+  inTuning,
   x,
   pinned,
   hidden,
 }: ScaleNoteLabelProps) {
   const classes = [
     styles.label,
+    inTuning ? styles.tuning : styles.offTuning,
     focused && styles.focused,
     pinned && styles[pinned],
     hidden && styles.hidden,
