@@ -65,15 +65,18 @@ export function PitchScale({
       className={`${styles.scale} ${scrollable ? styles.scrollable : ""}`}
       aria-label={`Pitch scale, target ${noteName(focused.midi)}`}
     >
-      <span
-        className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
-        style={{
-          width: `${LINE_MIN_WIDTH_REM}rem`,
-          transform: `translateX(-50%) scaleX(${lineScale})`,
-          transition: `background-color 180ms ease, transform ${LINE_SMOOTH_MS}ms ease-out`,
-        }}
-        aria-hidden="true"
-      />
+      {/* The pitch line only shows while listening (mic or demo slider). */}
+      {!scrollable && (
+        <span
+          className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
+          style={{
+            width: `${LINE_MIN_WIDTH_REM}rem`,
+            transform: `translateX(-50%) scaleX(${lineScale})`,
+            transition: `background-color 180ms ease, transform ${LINE_SMOOTH_MS}ms ease-out`,
+          }}
+          aria-hidden="true"
+        />
+      )}
       <div
         className={styles.strip}
         style={{
