@@ -49,6 +49,13 @@
   }
 }
 
+/* Theme switch cross-fade (see switchTheme in src/lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: ease;
+}
+
 html {
   font-size: 16px;
   background: var(--color-bg);

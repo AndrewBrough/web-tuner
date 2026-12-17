@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { currentTheme, savedTheme, setTheme } from "@/lib/theme";
+import { currentTheme, savedTheme, switchTheme } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
 /**
@@ -19,7 +19,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   }, []);
 
   function toggle() {
-    setTheme(currentTheme() === "dark" ? "light" : "dark");
+    switchTheme(currentTheme() === "dark" ? "light" : "dark");
   }
 
   return (

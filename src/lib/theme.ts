@@ -33,3 +33,20 @@ export function setTheme(theme: Theme) {
     // Private mode or storage disabled: the theme still applies this visit.
   }
 }
+
+/**
+ * Switches theme with a short cross-fade (the View Transitions API fades
+ * the old page into the new one). Browsers without it, or people who ask
+ * for reduced motion, get an instant switch. Only the toggle calls this, so
+ * page load never animates.
+ */
+export function switchTheme(theme: Theme) {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (reduceMotion || !document.startViewTransition) {
+    setTheme(theme);
+    return;
+  }
+  document.startViewTransition(() => setTheme(theme));
+}
