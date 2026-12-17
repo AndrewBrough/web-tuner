@@ -3,7 +3,7 @@ import styles from "./TuningName.module.css";
 
 /**
  * A tuning's name as text: smaller past 25 characters, cut off with "…"
- * past 50 (the full name shows on hover).
+ * past MAX_SHOWN_NAME_CHARS (the full name shows on hover).
  */
 export function TuningName({ name }: { name: string }) {
   const shown = shownName(name);
