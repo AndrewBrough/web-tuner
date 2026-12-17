@@ -13,6 +13,15 @@
   --font-serif: var(--font-averia), Georgia, serif;
 }
 
+/* Dark theme: bg and ink swap, ink-muted follows ink (55%). Set on <html>
+   by the toggle and by the pre-paint script in layout.tsx. */
+[data-theme="dark"] {
+  --color-bg: #232220;
+  --color-ink: #fff4e3;
+  --color-ink-muted: #fff4e38c;
+  color-scheme: dark;
+}
+
 /* Slow pulse for a green highlight behind something active (a playing
    note, the start button). Set --pulse-from / --pulse-to to change how far
    it grows. Plain CSS variable so CSS modules can share the keyframes. */

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Averia_Serif_Libre } from "next/font/google";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const averiaSerif = Averia_Serif_Libre({
@@ -15,7 +16,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={averiaSerif.variable}>
+    // The head script may set data-theme before React hydrates.
+    <html lang="en" className={averiaSerif.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

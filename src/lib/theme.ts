@@ -1,0 +1,26 @@
+/** Saved light/dark choice. The <html data-theme> attribute drives the colours. */
+export type Theme = "light" | "dark";
+
+export const THEME_STORAGE_KEY = "web-tuner:theme";
+
+/**
+ * Runs in <head> before first paint so a saved dark theme never flashes
+ * light. Kept as a plain string because it is inlined into the HTML.
+ */
+export const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem(${JSON.stringify(
+  THEME_STORAGE_KEY,
+)})==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()`;
+
+export function currentTheme(): Theme {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+/** Applies a theme and remembers it for next time. */
+export function setTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Private mode or storage disabled: the theme still applies this visit.
+  }
+}

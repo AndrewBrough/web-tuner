@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { TuningTab } from "@/components/TuningTab/TuningTab";
 import { centsBetween, IN_TUNE_CENTS } from "@/lib/music";
 import { DemoPitchSlider } from "./DemoPitchSlider";
@@ -33,6 +34,7 @@ export function Tuner() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <ThemeToggle className="fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
       {source.showDemo && (
         <DemoPitchSlider
           value={source.demoFrequency}
