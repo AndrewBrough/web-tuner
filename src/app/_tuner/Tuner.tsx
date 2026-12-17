@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useHydrated } from "@/hooks/useHydrated";
 import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { TuningTab } from "@/components/TuningTab/TuningTab";
-import { centsBetween, IN_TUNE_CENTS } from "@/lib/music";
+import { centsBetween, frequencyForMidi, IN_TUNE_CENTS } from "@/lib/music";
 import { DemoPitchSlider } from "./DemoPitchSlider";
 import { FrequencyReadout } from "./FrequencyReadout";
 import { MicPrompt } from "./MicPrompt";
@@ -28,6 +28,8 @@ export function Tuner() {
   const target = tuning.strings[focusedIndex];
   const source = useFrequencySource(target.frequency);
   const { frequency, hearing } = source;
+  // While the scale is scrolled by hand, the readout shows its centre.
+  const [scrolledMidi, setScrolledMidi] = useState<number | null>(null);
   const inTune =
     hearing &&
     Math.abs(centsBetween(frequency, target.frequency)) <= IN_TUNE_CENTS;
@@ -48,13 +50,19 @@ export function Tuner() {
         />
       )}
       <div className="flex w-full flex-1 flex-col items-center justify-center pt-6">
-        <FrequencyReadout frequency={frequency} dimmed={!hearing} />
+        <FrequencyReadout
+          frequency={
+            scrolledMidi === null ? frequency : frequencyForMidi(scrolledMidi)
+          }
+          dimmed={!hearing && scrolledMidi === null}
+        />
         <PitchScale
           frequency={frequency}
           strings={tuning.strings}
           focusedIndex={focusedIndex}
           inTune={inTune}
           scrollable={!source.live}
+          onScrolledMidi={setScrolledMidi}
         />
       </div>
       <MicPrompt

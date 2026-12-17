@@ -25,6 +25,8 @@ type PitchScaleProps = {
   inTune: boolean;
   /** When true (mic off) the user can slide the scale around. */
   scrollable: boolean;
+  /** Called with the centred note while scrolled by hand, null when not. */
+  onScrolledMidi?: (midi: number | null) => void;
 };
 
 /**
@@ -39,6 +41,7 @@ export function PitchScale({
   focusedIndex,
   inTune,
   scrollable,
+  onScrolledMidi,
 }: PitchScaleProps) {
   const [ref, width] = useElementWidth<HTMLElement>();
   const { accuracyCents } = useSettings();
@@ -47,6 +50,7 @@ export function PitchScale({
     ref,
     midiForFrequency(frequency),
     scrollable,
+    onScrolledMidi,
   );
   const offset = width / 2 - xForMidi(centreMidi);
   const focused = strings[focusedIndex];

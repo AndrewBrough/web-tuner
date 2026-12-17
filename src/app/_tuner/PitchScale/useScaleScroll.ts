@@ -21,12 +21,14 @@ type Drag = { id: number; x: number; time: number; velocity: number };
  * While `enabled`, the scale slides with the wheel or trackpad anywhere over
  * it, or a drag that starts on the ticks (the note buttons keep their taps).
  * Returns the note to centre: the scrolled one, else `followMidi`. Changing
- * either input lets go of the scroll. `transition` is the strip's CSS transition.
+ * either input lets go of the scroll. The scrolled note (or null) goes to
+ * `onScrolledMidi`; `transition` is the strip's CSS transition.
  */
 export function useScaleScroll(
   ref: RefObject<HTMLElement | null>,
   followMidi: number,
   enabled: boolean,
+  onScrolledMidi?: (midi: number | null) => void,
 ) {
   const [viewMidi, setViewMidi] = useState<number | null>(null);
   const [returning, setReturning] = useState(false);
@@ -36,6 +38,8 @@ export function useScaleScroll(
     setViewMidi(null);
     if (viewMidi !== null && !enabled) setReturning(true);
   }
+
+  useEffect(() => onScrolledMidi?.(viewMidi), [viewMidi, onScrolledMidi]);
 
   useEffect(() => {
     if (!returning) return;
