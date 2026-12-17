@@ -4,7 +4,6 @@
    and a CSS variable (var(--color-note)) for CSS modules. */
 @theme {
   --color-bg: #fff4e3;
-  --color-bg-modal: #ffffff;
   --color-ink: #232220;
   --color-note: #5b96d1;
   --color-warning: #e17383;
