@@ -23,6 +23,56 @@
   backdrop-filter: blur(2px);
 }
 
+/*
+ * Open: fade in and slide up. Close: the reverse. display and overlay
+ * switch at the end of the close, so the card stays visible while it
+ * fades. `transform` adds to the centring `translate` above.
+ */
+.dialog,
+.dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+.dialog {
+  transform: translateY(1rem);
+}
+
+.dialog[open],
+.dialog[open]::backdrop {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .dialog[open],
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+
+  .dialog[open] {
+    transform: translateY(1rem);
+  }
+}
+
+/* Reduced motion: a plain fade, no slide. */
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      transform: none;
+    }
+  }
+}
+
 .card {
   display: flex;
   flex-direction: column;
