@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
 import { Modal } from "@/components/Modal/Modal";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useId, useState } from "react";
 
 type NameTuningModalProps = {
   open: boolean;
@@ -53,7 +53,6 @@ export function NameTuningModal({
       onCancel={() => close(false)}
     >
       <label className="flex flex-col gap-2">
-        Name
         <input
           type="text"
           value={name}

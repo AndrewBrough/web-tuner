@@ -66,7 +66,7 @@ export function TuningDialogs({
       />
       <NameTuningModal
         open={open === "rename"}
-        title="Rename tuning"
+        title={`Rename "${tuning.name}"`}
         defaultName={tuning.name}
         takenNames={otherNames}
         onSave={(name) => {
