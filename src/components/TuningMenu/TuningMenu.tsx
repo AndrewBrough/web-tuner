@@ -2,9 +2,11 @@
 
 import { useModalDialog } from "@/hooks/useModalDialog";
 import { Button } from "../Button/Button";
+import { Divider } from "../Divider/Divider";
 import styles from "./TuningMenu.module.css";
 
-type MenuOption = { id: string; name: string };
+/** Custom options come first; a divider separates them from the rest. */
+type MenuOption = { id: string; name: string; custom?: boolean };
 
 type TuningMenuProps = {
   open: boolean;
@@ -49,11 +51,13 @@ export function TuningMenu({
             </Button>
           </li>
         )}
-        {options.map((option) => {
+        {options.map((option, index) => {
           const selected = option.id === selectedId;
+          const afterCustom = !option.custom && options[index - 1]?.custom;
 
           return (
-            <li key={option.id}>
+            <li key={option.id} className={styles.item}>
+              {afterCustom && <Divider className={styles.divider} />}
               <Button
                 size="lg"
                 variant={selected ? "filled" : "plain"}
