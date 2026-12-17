@@ -33,6 +33,10 @@
   color-scheme: dark;
 }
 
+/* Short screens (phone browsers with tall toolbars): tighter spacing so the
+   whole tuner fits without scrolling. Use as short:mb-4. */
+@custom-variant short (@media (max-height: 42rem));
+
 /* Slow pulse for a green highlight behind something active (a playing
    note, the start button). Set --pulse-from / --pulse-to to change how far
    it grows. Plain CSS variable so CSS modules can share the keyframes. */

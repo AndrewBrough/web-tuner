@@ -49,7 +49,7 @@ export function Tuner() {
           onChange={source.setDemoFrequency}
         />
       )}
-      <div className="flex w-full flex-1 flex-col items-center justify-center pt-6">
+      <div className="flex w-full flex-1 flex-col items-center justify-center pt-6 short:pt-2">
         <FrequencyReadout
           frequency={
             scrolledMidi === null ? frequency : frequencyForMidi(scrolledMidi)

@@ -19,7 +19,7 @@ export function MicPrompt({ status, onStart, onStop }: MicPromptProps) {
   const listening = status === "listening";
 
   return (
-    <div className="mb-6 flex flex-col items-center gap-3 px-6 text-center">
+    <div className="mb-6 short:mb-3 flex flex-col items-center gap-3 px-6 text-center">
       {message && <p role="status">{message}</p>}
       {status !== "unsupported" && (
         <Button

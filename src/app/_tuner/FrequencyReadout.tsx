@@ -13,7 +13,7 @@ type FrequencyReadoutProps = {
 export function FrequencyReadout({ frequency, dimmed }: FrequencyReadoutProps) {
   return (
     <p
-      className={`mb-10 text-[4rem] leading-none font-bold tabular-nums transition-opacity duration-300 ${dimmed ? "opacity-30" : ""}`}
+      className={`mb-10 text-[4rem] short:mb-4 short:text-[3rem] leading-none font-bold tabular-nums transition-opacity duration-300 ${dimmed ? "opacity-30" : ""}`}
     >
       {formatHz(frequency)}
     </p>
