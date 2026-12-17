@@ -55,6 +55,7 @@ export function NameTuningModal({
           type="text"
           value={name}
           maxLength={30}
+          placeholder={`e.g. ${defaultName}`}
           autoComplete="off"
           aria-invalid={showWarning || undefined}
           aria-describedby="tuning-name-warning"
