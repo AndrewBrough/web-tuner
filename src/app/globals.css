@@ -7,6 +7,8 @@
   --color-ink: #232220;
   /* Ink at 55%: secondary text and dividers. */
   --color-ink-muted: #2322208c;
+  /* Dims the page behind a modal. Stays dark in both themes. */
+  --color-scrim: #2322208c;
   --color-note: #5b96d1;
   --color-warning: #e17383;
   --color-success: #73ffc2;
@@ -19,6 +21,8 @@
   --color-bg: #232220;
   --color-ink: #fff4e3;
   --color-ink-muted: #fff4e38c;
+  /* Darker than the dark bg so the page still visibly dims. */
+  --color-scrim: #0d0c0bb3;
   color-scheme: dark;
 }
 

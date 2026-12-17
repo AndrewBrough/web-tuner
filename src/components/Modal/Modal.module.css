@@ -6,11 +6,11 @@
   border-radius: 1.5rem;
   background: var(--color-bg);
   color: var(--color-ink);
-  box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--color-ink) 20%, transparent);
+  box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--color-scrim) 36%, transparent);
 }
 
 .dialog::backdrop {
-  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  background: var(--color-scrim);
   backdrop-filter: blur(2px);
 }
 
