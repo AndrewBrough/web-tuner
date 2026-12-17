@@ -27,6 +27,9 @@
   /* Darker than the dark bg so the page still visibly dims. */
   --color-scrim: #0d0c0bb3;
   --color-fill: #3d3b37;
+  /* Deeper red and green so they don't glare on the dark bg. */
+  --color-warning: #b8505f;
+  --color-success: #2fae7a;
   color-scheme: dark;
 }
 
