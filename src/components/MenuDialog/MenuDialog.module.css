@@ -15,3 +15,8 @@ dialog.menu {
   padding: 0;
   list-style: none;
 }
+
+/* Menus centre their title over the centred list; other modals keep it left. */
+.menu h2 {
+  text-align: center;
+}
