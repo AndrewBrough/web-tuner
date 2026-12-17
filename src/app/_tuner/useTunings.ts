@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
+import { useUrlParam } from "@/hooks/useUrlParam";
 import {
   addCustomTuning,
   getCustomTunings,
@@ -20,8 +21,15 @@ export function useTunings() {
     getServerCustomTunings,
   );
   const tunings = useMemo(() => [...custom, ...TUNINGS], [custom]);
-  const [tuningId, setTuningId] = useState(TUNINGS[0].id);
-  const tuning = findTuning(tuningId, tunings);
+  // The selection lives in ?tuning= so it survives a refresh. Standard
+  // leaves the URL clean; an unknown id (e.g. a custom tuning from another
+  // browser) falls back to Standard.
+  const [tuningParam, setTuningParam] = useUrlParam("tuning");
+  const tuning = findTuning(tuningParam ?? TUNINGS[0].id, tunings);
+
+  function setTuningId(id: string) {
+    setTuningParam(id === TUNINGS[0].id ? null : id);
+  }
 
   function createTuning(name: string) {
     setTuningId(addCustomTuning(name));
