@@ -1,6 +1,7 @@
 "use client";
 
 import { TuningMenu } from "@/components/TuningMenu/TuningMenu";
+import { TUNINGS } from "@/lib/tunings";
 import { DeleteTuningModal } from "./DeleteTuningModal";
 import { NameTuningModal } from "./NameTuningModal";
 import { StringNoteModal } from "./StringNoteModal";
@@ -58,8 +59,10 @@ export function TuningDialogs({
         title="Custom tuning"
         defaultName={`Custom ${customCount + 1}`}
         takenNames={names}
-        onSave={(name) => {
-          createTuning(name);
+        baseOptions={tunings}
+        defaultBaseId={TUNINGS[0].id}
+        onSave={(name, baseId) => {
+          createTuning(name, baseId);
           setOpen(null);
         }}
         onCancel={closeTo("name")}

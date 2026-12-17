@@ -31,8 +31,11 @@ export function useTunings() {
     setTuningParam(id === TUNINGS[0].id ? null : id);
   }
 
-  function createTuning(name: string) {
-    setTuningId(addCustomTuning(name));
+  /** Saves a new custom tuning, copying the notes of `baseId` if given. */
+  function createTuning(name: string, baseId?: string) {
+    const base = baseId ? findTuning(baseId, tunings) : undefined;
+    const midi = base?.strings.map((guitarString) => guitarString.midi);
+    setTuningId(addCustomTuning(name, midi));
   }
 
   function setStringNote(index: number, midi: number) {

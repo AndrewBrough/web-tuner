@@ -1,0 +1,50 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: help;
+}
+
+.icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon:hover,
+.icon[aria-expanded="true"] {
+  color: var(--color-ink);
+}
+
+.icon:focus-visible {
+  outline: 3px solid var(--color-note);
+  outline-offset: 2px;
+}
+
+/* Opens above the icon, right-aligned so it stays inside a narrow card. */
+.bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.25rem);
+  z-index: 10;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}

@@ -3,6 +3,7 @@
 import { Modal } from "@/components/Modal/Modal";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useId, useState } from "react";
+import { BaseTuningField } from "./BaseTuningField";
 
 type NameTuningModalProps = {
   open: boolean;
@@ -11,7 +12,10 @@ type NameTuningModalProps = {
   defaultName: string;
   /** Names already in use, presets included. Matched ignoring case. */
   takenNames: string[];
-  onSave: (name: string) => void;
+  /** When given, shows a "Based on" picker, starting on defaultBaseId. */
+  baseOptions?: { id: string; name: string }[];
+  defaultBaseId?: string;
+  onSave: (name: string, baseId?: string) => void;
   onCancel: () => void;
 };
 
@@ -24,13 +28,17 @@ export function NameTuningModal({
   title,
   defaultName,
   takenNames,
+  baseOptions,
+  defaultBaseId,
   onSave,
   onCancel,
 }: NameTuningModalProps) {
-  // null until the user types, so the default stays current between opens.
   const warningId = useId();
+  // null until the user changes them, so defaults stay current between opens.
   const [draft, setDraft] = useState<string | null>(null);
+  const [baseDraft, setBaseDraft] = useState<string | null>(null);
   const name = draft ?? defaultName;
+  const baseId = baseDraft ?? defaultBaseId ?? baseOptions?.[0]?.id;
   const trimmed = name.trim();
   const taken = takenNames.some(
     (takenName) => takenName.toLowerCase() === trimmed.toLowerCase(),
@@ -39,9 +47,10 @@ export function NameTuningModal({
   const showWarning = useDebouncedValue(taken, WARNING_DELAY_MS) && taken;
 
   function close(save: boolean) {
-    if (save) onSave(trimmed);
+    if (save) onSave(trimmed, baseId);
     else onCancel();
     setDraft(null);
+    setBaseDraft(null);
   }
 
   return (
@@ -73,6 +82,13 @@ export function NameTuningModal({
       >
         {showWarning && `There's already a tuning called “${trimmed}”.`}
       </p>
+      {baseOptions && baseId && (
+        <BaseTuningField
+          options={baseOptions}
+          value={baseId}
+          onChange={setBaseDraft}
+        />
+      )}
     </Modal>
   );
 }

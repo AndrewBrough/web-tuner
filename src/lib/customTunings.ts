@@ -96,10 +96,10 @@ export function subscribeCustomTunings(listener: () => void) {
   };
 }
 
-/** Saves a new tuning based on Standard and returns its id. */
-export function addCustomTuning(name: string) {
+/** Saves a new tuning (Standard unless other notes are given); returns its id. */
+export function addCustomTuning(name: string, midi: number[] = STANDARD_MIDI) {
   const id = `custom-${Date.now().toString(36)}`;
-  write([{ id, name, midi: [...STANDARD_MIDI] }, ...parse(readRaw())]);
+  write([{ id, name, midi: [...midi] }, ...parse(readRaw())]);
   return id;
 }
 
