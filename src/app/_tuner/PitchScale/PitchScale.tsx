@@ -77,7 +77,7 @@ export function PitchScale({
           transition: returning ? `transform ${RETURN_MS}ms ease-out` : "none",
         }}
       >
-        <ScaleTicks />
+        <ScaleTicks focusedMidi={focused.midi} />
         {SCALE_NOTES.map((note) => {
           const x = xForMidi(note.midi);
           const isFocused = note.midi === focused.midi;

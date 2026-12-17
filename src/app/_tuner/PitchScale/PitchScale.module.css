@@ -61,6 +61,12 @@
   height: 6.25rem;
 }
 
+/* The selected string's tick: twice as thick and taller than a major tick. */
+.focusedTick {
+  width: 6px;
+  height: 9rem;
+}
+
 .label {
   position: absolute;
   top: 13.25rem;
