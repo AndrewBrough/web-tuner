@@ -11,6 +11,22 @@
   --font-serif: var(--font-averia), Georgia, serif;
 }
 
+/* Slow pulse for a green highlight behind something active (a playing
+   note, the start button). Set --pulse-from / --pulse-to to change how far
+   it grows. Plain CSS variable so CSS modules can share the keyframes. */
+:root {
+  --animate-glow-pulse: glow-pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  from {
+    transform: scale(var(--pulse-from, 0.92));
+  }
+  to {
+    transform: scale(var(--pulse-to, 1.18));
+  }
+}
+
 html {
   font-size: 16px;
   background: var(--color-bg);

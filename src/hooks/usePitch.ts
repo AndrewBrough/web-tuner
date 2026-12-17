@@ -30,6 +30,7 @@ export function usePitch() {
   const stop = useCallback(() => {
     stopRef.current?.();
     stopRef.current = null;
+    setReading(SILENT);
     setStatus("idle");
   }, []);
 

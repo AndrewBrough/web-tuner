@@ -134,16 +134,7 @@
 .playing .letter::before {
   opacity: 1;
   transform: scale(1);
-  animation: pulse 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes pulse {
-  from {
-    transform: scale(0.92);
-  }
-  to {
-    transform: scale(1.18);
-  }
+  animation: var(--animate-glow-pulse);
 }
 
 @media (prefers-reduced-motion: reduce) {

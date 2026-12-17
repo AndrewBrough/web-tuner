@@ -16,6 +16,13 @@
   transition: background-color 160ms ease;
 }
 
+/* Lets a variant's ::before sit behind the label inside the button. */
+.go,
+.stop {
+  position: relative;
+  isolation: isolate;
+}
+
 .button:focus-visible {
   outline: 3px solid var(--color-note);
   outline-offset: 2px;
@@ -27,6 +34,33 @@
 
 .filled {
   background: color-mix(in srgb, var(--color-note) 30%, transparent);
+}
+
+.stop {
+  background: color-mix(in srgb, var(--color-warning) 30%, transparent);
+}
+
+/* Same green as a playing note; only the background pulses. */
+.go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-success) 30%, transparent);
+  --pulse-from: 0.97;
+  --pulse-to: 1.08;
+  animation: var(--animate-glow-pulse);
+}
+
+.go:disabled::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .go::before {
+    animation: none;
+  }
 }
 
 .md {

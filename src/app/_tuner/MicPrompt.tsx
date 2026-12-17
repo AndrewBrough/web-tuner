@@ -10,25 +10,29 @@ const MESSAGES: Partial<Record<MicStatus, string>> = {
 type MicPromptProps = {
   status: MicStatus;
   onStart: () => void;
+  onStop: () => void;
 };
 
-/** Start button and mic error messages; hidden while listening. */
-export function MicPrompt({ status, onStart }: MicPromptProps) {
-  if (status === "listening") return null;
-
+/** Start/stop tuning button and mic error messages. */
+export function MicPrompt({ status, onStart, onStop }: MicPromptProps) {
   const message = MESSAGES[status];
+  const listening = status === "listening";
 
   return (
     <div className="mb-6 flex flex-col items-center gap-3 px-6 text-center">
       {message && <p role="status">{message}</p>}
       {status !== "unsupported" && (
         <Button
-          variant="filled"
+          variant={listening ? "stop" : "go"}
           size="lg"
-          onClick={onStart}
+          onClick={listening ? onStop : onStart}
           disabled={status === "starting"}
         >
-          {status === "starting" ? "Starting…" : "Start tuning"}
+          {listening
+            ? "Stop tuning"
+            : status === "starting"
+              ? "Starting…"
+              : "Start tuning"}
         </Button>
       )}
     </div>

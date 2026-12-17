@@ -58,7 +58,11 @@ export function Tuner() {
           scrollable={!source.live}
         />
       </div>
-      <MicPrompt status={source.mic.status} onStart={source.mic.start} />
+      <MicPrompt
+        status={source.mic.status}
+        onStart={source.mic.start}
+        onStop={source.mic.stop}
+      />
       <StringRow
         strings={tuning.strings}
         focusedIndex={focusedIndex}
