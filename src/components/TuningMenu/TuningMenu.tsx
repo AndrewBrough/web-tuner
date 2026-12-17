@@ -36,7 +36,8 @@ export function TuningMenu({
   onDelete,
   onEdit,
 }: TuningMenuProps) {
-  const dialogRef = useModalDialog(open);
+  // Opening focuses the current tuning and scrolls it into view.
+  const dialogRef = useModalDialog(open, "[aria-current]");
 
   return (
     <dialog
@@ -79,7 +80,6 @@ export function TuningMenu({
                   className={styles.name}
                   variant={selected ? "filled" : "plain"}
                   aria-current={selected || undefined}
-                  autoFocus={selected}
                   onClick={() => onSelect(option.id)}
                 >
                   {option.name}
