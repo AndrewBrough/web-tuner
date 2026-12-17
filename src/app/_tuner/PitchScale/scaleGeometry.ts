@@ -1,4 +1,5 @@
 import { frequencyForMidi, IN_TUNE_CENTS } from "@/lib/music";
+import { UPDATE_INTERVAL_MS } from "@/lib/pitchTracking";
 import type { GuitarString } from "@/lib/tunings";
 
 /**
@@ -9,9 +10,10 @@ export const PX_PER_SEMITONE = 72;
 
 /**
  * How long the scale takes to ease to a new pitch while following the mic
- * or demo slider, in ms. Higher is smoother but lags the pitch more.
+ * or demo slider, in ms. Matches the update interval so the scale keeps
+ * moving until the next update instead of stopping in between.
  */
-export const SCALE_SMOOTH_MS = 250;
+export const SCALE_SMOOTH_MS = UPDATE_INTERVAL_MS;
 
 /** Range drawn on the scale: E1 to E5, well beyond guitar range. */
 export const MIN_MIDI = 28;

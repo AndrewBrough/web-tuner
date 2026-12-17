@@ -1,4 +1,12 @@
+import { createAverager } from "./averager";
 import { centsBetween } from "./music";
+
+/**
+ * How often the scale and Hz readout update, in ms, for both the mic and the
+ * demo slider. Each update shows the average of the readings since the last
+ * one. Higher is steadier but slower to react.
+ */
+export const UPDATE_INTERVAL_MS = 333;
 
 /** Tuning knobs for mic pitch detection. Adjust these after testing. */
 export const PITCH = {
@@ -13,9 +21,7 @@ export const PITCH = {
   minClarity: 0.9,
   /** Readings in the median filter; higher is steadier but slower. */
   medianWindow: 5,
-  /** Glide time constant (ms); lower is snappier, higher is steadier. */
-  smoothingMs: 60,
-  /** Jumps bigger than this (cents) snap instead of gliding, e.g. a new string. */
+  /** Jumps bigger than this (cents) restart the average, e.g. a new string. */
   snapCents: 60,
   /** How long to keep showing the last note after the sound stops (ms). */
   holdMs: 1200,
@@ -33,7 +39,7 @@ function median(values: number[]) {
 }
 
 export interface PitchReading {
-  /** Last heard frequency, or null if nothing has been heard yet. */
+  /** Last averaged frequency, or null if nothing has been heard yet. */
   frequency: number | null;
   /** True while sound is coming in (or within the hold time). */
   hearing: boolean;
@@ -41,35 +47,40 @@ export interface PitchReading {
 
 /**
  * Turns noisy per-frame detections into a steady reading: a median filter
- * drops one-off spikes, then the value glides towards the target in cents.
+ * drops one-off spikes, then the reading changes once per UPDATE_INTERVAL_MS
+ * to the average since the last change.
  */
 export function createPitchTracker() {
   const recent: number[] = [];
-  let smoothed: number | null = null;
+  const averager = createAverager(UPDATE_INTERVAL_MS);
+  let previous: number | null = null;
   let lastHeardAt = -Infinity;
-  let lastUpdateAt = 0;
+  let reading: PitchReading = { frequency: null, hearing: false };
 
   return function push(detected: number | null, now: number): PitchReading {
-    if (detected === null) {
-      const hearing = now - lastHeardAt <= PITCH.holdMs;
-      if (!hearing) recent.length = 0;
-      return { frequency: smoothed, hearing };
+    if (detected !== null) {
+      lastHeardAt = now;
+      recent.push(detected);
+      if (recent.length > PITCH.medianWindow) recent.shift();
+
+      const steady = median(recent);
+      const jumped =
+        previous !== null &&
+        Math.abs(centsBetween(steady, previous)) > PITCH.snapCents;
+      averager.add(steady, now);
+      // Don't average two different notes into one in between.
+      if (jumped) averager.replace(steady);
+      previous = steady;
+    } else if (now - lastHeardAt > PITCH.holdMs) {
+      recent.length = 0;
+      previous = null;
+      averager.clear();
+      if (reading.hearing) reading = { ...reading, hearing: false };
+      return reading;
     }
 
-    const elapsed = Math.min(now - lastUpdateAt, 250);
-    lastHeardAt = now;
-    lastUpdateAt = now;
-    recent.push(detected);
-    if (recent.length > PITCH.medianWindow) recent.shift();
-
-    const target = median(recent);
-    const gap = smoothed === null ? Infinity : centsBetween(target, smoothed);
-
-    smoothed =
-      Math.abs(gap) > PITCH.snapCents || smoothed === null
-        ? target
-        : smoothed * 2 ** ((gap * (1 - Math.exp(-elapsed / PITCH.smoothingMs))) / 1200);
-
-    return { frequency: smoothed, hearing: true };
+    const average = averager.take(now);
+    if (average !== null) reading = { frequency: average, hearing: true };
+    return reading;
   };
 }

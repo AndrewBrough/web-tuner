@@ -63,11 +63,9 @@ export function usePitch() {
       const now = performance.now();
       // Don't let the tuner hear the note the user just tapped.
       const heard = isUsableReading(pitch, clarity) && !isNoteSounding(now);
-      const next = track(heard ? pitch : null, now);
-      // Only re-render when something visible changed.
-      setReading((prev) =>
-        prev.frequency === next.frequency && prev.hearing === next.hearing ? prev : next,
-      );
+      // The tracker returns the same object until the next update is due,
+      // so this only re-renders when something visible changed.
+      setReading(track(heard ? pitch : null, now));
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
