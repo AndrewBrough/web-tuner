@@ -75,3 +75,17 @@ body {
   font-family: var(--font-serif);
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Hides UI until React has hydrated (see useHydrated). If the JS never
+   runs, e.g. a blocked script, it shows anyway after 2s instead of
+   leaving a blank page. */
+.until-hydrated {
+  visibility: hidden;
+  animation: reveal-unhydrated 0s 2s forwards;
+}
+
+@keyframes reveal-unhydrated {
+  to {
+    visibility: visible;
+  }
+}
