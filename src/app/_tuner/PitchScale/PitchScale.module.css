@@ -37,8 +37,11 @@
   width: 0.4375rem;
   height: 12.5rem;
   background: var(--color-warning);
+  /* Widened inline by how far off pitch we are (centreLineScale). */
   transform: translateX(-50%);
-  transition: background-color 180ms ease;
+  transition:
+    background-color 180ms ease,
+    transform 120ms ease-out;
 }
 
 .inTune {

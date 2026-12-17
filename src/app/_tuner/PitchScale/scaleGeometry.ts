@@ -1,4 +1,4 @@
-import { frequencyForMidi } from "@/lib/music";
+import { frequencyForMidi, IN_TUNE_CENTS } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 
 /**
@@ -50,4 +50,20 @@ export function overlapsPin(x: number, side: PinSide, width: number) {
   if (!side) return false;
   const pinX = side === "left" ? PIN_INSET : width - PIN_INSET;
   return Math.abs(x - pinX) < LABEL_CLEARANCE;
+}
+
+/** Cents off at which the centre line reaches its widest. */
+const LINE_WIDEST_CENTS = 50;
+/** Widest centre line, as a multiple of its in-tune width. */
+const LINE_MAX_SCALE = 5;
+
+/**
+ * Horizontal scale for the centre line: 1 inside the in-tune window,
+ * growing linearly to LINE_MAX_SCALE at LINE_WIDEST_CENTS or more.
+ */
+export function centreLineScale(cents: number) {
+  const off = Math.abs(cents) - IN_TUNE_CENTS;
+  if (!(off > 0)) return 1;
+  const t = Math.min(off / (LINE_WIDEST_CENTS - IN_TUNE_CENTS), 1);
+  return 1 + t * (LINE_MAX_SCALE - 1);
 }

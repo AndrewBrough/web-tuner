@@ -1,13 +1,19 @@
 "use client";
 
 import { useElementWidth } from "@/hooks/useElementWidth";
-import { midiForFrequency, noteName } from "@/lib/music";
+import { centsBetween, midiForFrequency, noteName } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
 import { ScaleTicks } from "./ScaleTicks";
 import { useNotePlayer } from "./useNotePlayer";
 import { RETURN_MS, useScaleScroll } from "./useScaleScroll";
-import { overlapsPin, pinSideFor, SCALE_NOTES, xForMidi } from "./scaleGeometry";
+import {
+  centreLineScale,
+  overlapsPin,
+  pinSideFor,
+  SCALE_NOTES,
+  xForMidi,
+} from "./scaleGeometry";
 import styles from "./PitchScale.module.css";
 
 type PitchScaleProps = {
@@ -42,6 +48,7 @@ export function PitchScale({
   const offset = width / 2 - xForMidi(centreMidi);
   const focused = strings[focusedIndex];
   const pinSide = pinSideFor(xForMidi(focused.midi) + offset, width);
+  const lineScale = centreLineScale(centsBetween(frequency, focused.frequency));
   const tuningMidis = new Set(strings.map((guitarString) => guitarString.midi));
 
   return (
@@ -52,6 +59,7 @@ export function PitchScale({
     >
       <span
         className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
+        style={{ transform: `translateX(-50%) scaleX(${lineScale})` }}
         aria-hidden="true"
       />
       <div
