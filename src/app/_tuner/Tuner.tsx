@@ -40,7 +40,7 @@ export function Tuner() {
   }
 
   return (
-    <main className={`${hydrated ? "" : "until-hydrated"} mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
+    <main className={`${hydrated ? "" : "until-hydrated"} mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pt-[env(safe-area-inset-top)] pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
       <ThemeToggle className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
       <OptionsControl className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] z-10" />
       {source.showDemo && (

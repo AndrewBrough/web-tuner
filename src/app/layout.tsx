@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Averia_Serif_Libre } from "next/font/google";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   // which changes the HTML before React hydrates.
   formatDetection: { telephone: false },
 };
+
+// "cover" makes iOS report the space under the browser's bars as
+// env(safe-area-inset-*). iOS 26 browsers built on WKWebView (Brave, Chrome,
+// Firefox) start the page under their top bar, so the tuner pads by it.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
