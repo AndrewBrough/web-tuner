@@ -1,4 +1,14 @@
+/* Long names wrap inside the screen instead of running off its edges.
+   button.tab outranks Button's own nowrap whatever order the CSS loads. */
+button.tab {
+  max-width: calc(100vw - 2rem);
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
+}
+
 .caret {
+  flex-shrink: 0;
   width: 0.875rem;
   height: 0.875rem;
   transition: transform 160ms ease;
