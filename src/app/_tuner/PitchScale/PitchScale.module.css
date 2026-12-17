@@ -66,7 +66,11 @@
 }
 
 .label {
+  --label-fade: 200ms ease;
   position: absolute;
+  transition:
+    opacity var(--label-fade),
+    visibility var(--label-fade);
   top: 13.25rem;
   display: flex;
   flex-direction: column;
@@ -172,7 +176,10 @@
 /* Notes outside the current tuning sit back so the strings stand out. */
 .offTuning {
   color: var(--color-ink-muted);
-  transition: color 240ms ease;
+  transition:
+    color 240ms ease,
+    opacity var(--label-fade),
+    visibility var(--label-fade);
 }
 
 /* A tapped note comes forward while it rings. */
@@ -207,6 +214,9 @@
   left: calc(100% - 2.5rem);
 }
 
+/* Notes under the pinned note fade out; visibility flips once the fade
+   ends so they can't be tapped or focused while hidden. */
 .hidden {
+  opacity: 0;
   visibility: hidden;
 }
