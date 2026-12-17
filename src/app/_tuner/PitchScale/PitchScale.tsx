@@ -5,7 +5,7 @@ import { midiForFrequency, noteName } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
 import { ScaleTicks } from "./ScaleTicks";
-import { overlapsPin, pinSideFor, xForMidi } from "./scaleGeometry";
+import { overlapsPin, pinSideFor, SCALE_NOTES, xForMidi } from "./scaleGeometry";
 import styles from "./PitchScale.module.css";
 
 type PitchScaleProps = {
@@ -16,8 +16,8 @@ type PitchScaleProps = {
 };
 
 /**
- * A strip of ticks and string notes that slides so the live pitch sits
- * under the fixed centre line. The focused note pins to the nearest edge
+ * A ruler of ticks and every semitone's note and Hz that slides so the
+ * live pitch sits under the fixed centre line. The focused note pins to the nearest edge
  * while it is off screen.
  */
 export function PitchScale({
@@ -49,17 +49,18 @@ export function PitchScale({
         }}
       >
         <ScaleTicks />
-        {strings.map((guitarString, index) => {
-          const x = xForMidi(guitarString.midi);
+        {SCALE_NOTES.map((note) => {
+          const x = xForMidi(note.midi);
+          const isFocused = note.midi === focused.midi;
           const hidden =
-            (index === focusedIndex && pinSide !== null) ||
+            (isFocused && pinSide !== null) ||
             overlapsPin(x + offset, pinSide, width);
 
           return (
             <ScaleNoteLabel
-              key={index}
-              guitarString={guitarString}
-              focused={index === focusedIndex}
+              key={note.midi}
+              guitarString={note}
+              focused={isFocused}
               hidden={hidden}
               x={x}
             />

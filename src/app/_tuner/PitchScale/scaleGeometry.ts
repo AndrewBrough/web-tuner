@@ -1,5 +1,11 @@
-/** Horizontal distance between two semitones on the scale. */
-export const PX_PER_SEMITONE = 80;
+import { frequencyForMidi } from "@/lib/music";
+import type { GuitarString } from "@/lib/tunings";
+
+/**
+ * Horizontal distance between two semitones on the scale. As tight as the
+ * focused note's Hz label allows without touching its neighbours' labels.
+ */
+export const PX_PER_SEMITONE = 72;
 
 /** Range drawn on the scale: E1 to E5, well beyond guitar range. */
 export const MIN_MIDI = 28;
@@ -19,6 +25,15 @@ export const TICKS = Array.from(
   (_, step) => ({ midi: MIN_MIDI + step / 2, major: step % 2 === 0 }),
 );
 
+/** Every semitone on the scale, labelled like a ruler. */
+export const SCALE_NOTES: GuitarString[] = Array.from(
+  { length: MAX_MIDI - MIN_MIDI + 1 },
+  (_, step) => ({
+    midi: MIN_MIDI + step,
+    frequency: frequencyForMidi(MIN_MIDI + step),
+  }),
+);
+
 export type PinSide = "left" | "right" | null;
 
 /** Which edge, if any, a note at screen position x should pin to. */
@@ -29,7 +44,7 @@ export function pinSideFor(x: number, width: number): PinSide {
 }
 
 /** Labels closer than this to the pinned note are hidden so they don't overlap. */
-const LABEL_CLEARANCE = 64;
+const LABEL_CLEARANCE = PX_PER_SEMITONE;
 
 export function overlapsPin(x: number, side: PinSide, width: number) {
   if (!side) return false;
