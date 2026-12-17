@@ -8,14 +8,17 @@ import styles from "./Modal.module.css";
 type ModalProps = {
   open: boolean;
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
   onSave: () => void;
   onCancel: () => void;
   saveDisabled?: boolean;
+  /** Button text; defaults to Save and Cancel. Save is always on the right. */
+  saveLabel?: string;
+  cancelLabel?: string;
 };
 
 /**
- * Centred card with a title, form fields and Cancel / Save buttons. Uses a
+ * Centred card with a title, optional fields and Cancel / Save buttons. Uses a
  * native modal <dialog>: Escape or a backdrop tap cancels.
  */
 export function Modal({
@@ -25,6 +28,8 @@ export function Modal({
   onSave,
   onCancel,
   saveDisabled,
+  saveLabel = "Save",
+  cancelLabel = "Cancel",
 }: ModalProps) {
   const dialogRef = useModalDialog(open);
 
@@ -47,9 +52,9 @@ export function Modal({
         <h2 className={styles.title}>{title}</h2>
         {children}
         <div className={styles.actions}>
-          <Button onClick={onCancel}>Cancel</Button>
+          <Button onClick={onCancel}>{cancelLabel}</Button>
           <Button type="submit" variant="filled" disabled={saveDisabled}>
-            Save
+            {saveLabel}
           </Button>
         </div>
       </form>

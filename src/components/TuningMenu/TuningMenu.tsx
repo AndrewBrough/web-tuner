@@ -16,6 +16,8 @@ type TuningMenuProps = {
   onClose: () => void;
   /** Shows a "Custom tuning" item at the top of the list. */
   onCreate?: () => void;
+  /** Shows a Delete button left of the selected option when it's custom. */
+  onDelete?: (id: string) => void;
 };
 
 /**
@@ -29,6 +31,7 @@ export function TuningMenu({
   onSelect,
   onClose,
   onCreate,
+  onDelete,
 }: TuningMenuProps) {
   const dialogRef = useModalDialog(open);
 
@@ -58,15 +61,27 @@ export function TuningMenu({
           return (
             <li key={option.id} className={styles.item}>
               {afterCustom && <Divider className={styles.divider} />}
-              <Button
-                size="lg"
-                variant={selected ? "filled" : "plain"}
-                aria-current={selected || undefined}
-                autoFocus={selected}
-                onClick={() => onSelect(option.id)}
-              >
-                {option.name}
-              </Button>
+              <span className={styles.row}>
+                {selected && option.custom && onDelete && (
+                  <Button
+                    className={styles.delete}
+                    aria-label={`Delete ${option.name}`}
+                    onClick={() => onDelete(option.id)}
+                  >
+                    Delete
+                  </Button>
+                )}
+                <Button
+                  size="lg"
+                  className={styles.name}
+                  variant={selected ? "filled" : "plain"}
+                  aria-current={selected || undefined}
+                  autoFocus={selected}
+                  onClick={() => onSelect(option.id)}
+                >
+                  {option.name}
+                </Button>
+              </span>
             </li>
           );
         })}

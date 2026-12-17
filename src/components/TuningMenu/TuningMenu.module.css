@@ -36,6 +36,26 @@
   align-self: stretch;
 }
 
+/* Three columns keep the tuning name centred, with Delete to its left.
+   The empty right column balances the left so the list stays centred. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.25rem;
+  align-self: stretch;
+}
+
+.delete {
+  grid-column: 1;
+  justify-self: end;
+  color: var(--color-ink-muted);
+}
+
+.name {
+  grid-column: 2;
+}
+
 .create {
   font-style: italic;
 }
