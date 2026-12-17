@@ -5,19 +5,28 @@ import { Modal } from "@/components/Modal/Modal";
 
 type NameTuningModalProps = {
   open: boolean;
+  /** Pre-filled name, e.g. "Custom 6". */
+  defaultName: string;
   onSave: (name: string) => void;
   onCancel: () => void;
 };
 
-/** Asks for a name for a new custom tuning. */
-export function NameTuningModal({ open, onSave, onCancel }: NameTuningModalProps) {
-  const [name, setName] = useState("");
+/** Asks for a name for a new custom tuning, pre-filled and selected. */
+export function NameTuningModal({
+  open,
+  defaultName,
+  onSave,
+  onCancel,
+}: NameTuningModalProps) {
+  // null until the user types, so the default stays current between opens.
+  const [draft, setDraft] = useState<string | null>(null);
+  const name = draft ?? defaultName;
   const trimmed = name.trim();
 
   function close(save: boolean) {
     if (save) onSave(trimmed);
     else onCancel();
-    setName("");
+    setDraft(null);
   }
 
   return (
@@ -34,9 +43,10 @@ export function NameTuningModal({ open, onSave, onCancel }: NameTuningModalProps
           type="text"
           value={name}
           maxLength={30}
-          placeholder="e.g. Drop C♯"
           autoComplete="off"
-          onChange={(event) => setName(event.target.value)}
+          // Selected on focus so typing replaces the default name.
+          onFocus={(event) => event.target.select()}
+          onChange={(event) => setDraft(event.target.value)}
         />
       </label>
     </Modal>

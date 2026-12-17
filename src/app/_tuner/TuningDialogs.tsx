@@ -32,6 +32,7 @@ export function TuningDialogs({
   const closeTo = (which: OpenDialog, next: OpenDialog = null) => () =>
     setOpen((current) => (current === which ? next : current));
   const target = tuning.strings[focusedIndex];
+  const customCount = tunings.filter((option) => option.custom).length;
 
   return (
     <>
@@ -49,6 +50,7 @@ export function TuningDialogs({
       />
       <NameTuningModal
         open={open === "name"}
+        defaultName={`Custom ${customCount + 1}`}
         onSave={(name) => {
           createTuning(name);
           setOpen(null);
