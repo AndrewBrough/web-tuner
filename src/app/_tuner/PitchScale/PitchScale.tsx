@@ -4,14 +4,13 @@ import { useElementWidth } from "@/hooks/useElementWidth";
 import { useSettings } from "@/hooks/useSettings";
 import { centsBetween, midiForFrequency, noteName } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
+import { CenterLine } from "./CenterLine";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
 import { ScaleTicks } from "./ScaleTicks";
 import { useNotePlayer } from "./useNotePlayer";
 import { useScaleScroll } from "./useScaleScroll";
 import {
   centreLineScale,
-  LINE_MIN_WIDTH_REM,
-  LINE_SMOOTH_MS,
   overlapsPin,
   pinSideFor,
   SCALE_NOTES,
@@ -66,17 +65,7 @@ export function PitchScale({
       aria-label={`Pitch scale, target ${noteName(focused.midi)}`}
     >
       {/* The pitch line only shows while listening (mic or demo slider). */}
-      {!scrollable && (
-        <span
-          className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
-          style={{
-            width: `${LINE_MIN_WIDTH_REM}rem`,
-            transform: `translateX(-50%) scaleX(${lineScale})`,
-            transition: `background-color 180ms ease, transform ${LINE_SMOOTH_MS}ms ease-out`,
-          }}
-          aria-hidden="true"
-        />
-      )}
+      {!scrollable && <CenterLine inTune={inTune} scale={lineScale} />}
       <div
         className={styles.strip}
         style={{
