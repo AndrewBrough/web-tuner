@@ -1,16 +1,12 @@
-.menu {
+/* Grows past the modal's usual width for long tuning names, and scrolls
+   when the list is taller than the screen. */
+/* dialog.menu outranks the Modal's .dialog whatever order the CSS loads in. */
+dialog.menu {
+  width: fit-content;
+  min-width: min(22rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
   max-height: calc(100dvh - 2rem);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-ink);
   overflow-y: auto;
-}
-
-.menu::backdrop {
-  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  backdrop-filter: blur(4px);
 }
 
 .list {
@@ -19,6 +15,6 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0;
-  padding: 2rem;
+  padding: 0;
   list-style: none;
 }

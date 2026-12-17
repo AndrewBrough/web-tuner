@@ -9,17 +9,22 @@ type ModalProps = {
   open: boolean;
   title: string;
   children?: ReactNode;
-  onSave: () => void;
+  /** Leave out for a modal without Cancel / Save, e.g. a menu. */
+  onSave?: () => void;
   onCancel: () => void;
   saveDisabled?: boolean;
   /** Button text; defaults to Save and Cancel. Save is always on the right. */
   saveLabel?: string;
   cancelLabel?: string;
+  /** Element to focus and scroll into view on open, e.g. the current item. */
+  focusSelector?: string;
+  className?: string;
 };
 
 /**
- * Centred card with a title, optional fields and Cancel / Save buttons. Uses a
- * native modal <dialog>: Escape or a backdrop tap cancels.
+ * Centred card with a title, optional fields and Cancel / Save buttons (when
+ * onSave is given). Uses a native modal <dialog>: Escape or a backdrop tap
+ * cancels.
  */
 export function Modal({
   open,
@@ -30,18 +35,20 @@ export function Modal({
   saveDisabled,
   saveLabel = "Save",
   cancelLabel = "Cancel",
+  focusSelector,
+  className,
 }: ModalProps) {
-  const dialogRef = useModalDialog(open);
+  const dialogRef = useModalDialog(open, focusSelector);
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!saveDisabled) onSave();
+    if (!saveDisabled) onSave?.();
   }
 
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={[styles.dialog, className].filter(Boolean).join(" ")}
       aria-label={title}
       onClose={onCancel}
       onClick={(event) => {
@@ -51,12 +58,14 @@ export function Modal({
       <form className={styles.card} onSubmit={submit}>
         <h2 className={styles.title}>{title}</h2>
         {children}
-        <div className={styles.actions}>
-          <Button onClick={onCancel}>{cancelLabel}</Button>
-          <Button type="submit" variant="filled" disabled={saveDisabled}>
-            {saveLabel}
-          </Button>
-        </div>
+        {onSave && (
+          <div className={styles.actions}>
+            <Button onClick={onCancel}>{cancelLabel}</Button>
+            <Button type="submit" variant="filled" disabled={saveDisabled}>
+              {saveLabel}
+            </Button>
+          </div>
+        )}
       </form>
     </dialog>
   );

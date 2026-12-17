@@ -37,7 +37,7 @@ export function TuningMenu({
     // Opening focuses the current tuning and scrolls it into view.
     <MenuDialog
       open={open}
-      label="Choose a tuning"
+      title="Choose a tuning"
       onClose={onClose}
       focusSelector="[aria-current]"
     >

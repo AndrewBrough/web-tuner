@@ -21,7 +21,7 @@ export function OptionsMenu({
   onClose,
 }: OptionsMenuProps) {
   return (
-    <MenuDialog open={open} label="Options" onClose={onClose}>
+    <MenuDialog open={open} title="Options" onClose={onClose}>
       <li>
         <Button size="lg" bounce onClick={onCycleAccuracy}>
           Accuracy
