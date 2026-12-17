@@ -29,10 +29,10 @@ export function MicPrompt({ status, onStart, onStop }: MicPromptProps) {
           disabled={status === "starting"}
         >
           {listening
-            ? "Stop tuning"
+            ? "Stop listening"
             : status === "starting"
               ? "Starting…"
-              : "Start tuning"}
+              : "Start listening"}
         </Button>
       )}
     </div>
