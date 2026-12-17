@@ -5,7 +5,7 @@
  */
 
 /** Cents off at which the centre line reaches its widest. */
-export const ACCURACY_OPTIONS = [50, 100, 200] as const;
+export const ACCURACY_OPTIONS = [50, 100, 200, 300] as const;
 export type Accuracy = (typeof ACCURACY_OPTIONS)[number];
 
 export type Settings = {
@@ -85,7 +85,7 @@ export function updateSettings(change: Partial<Settings>) {
   listeners.forEach((listener) => listener());
 }
 
-/** The accuracy after `current`, wrapping 200 back round to 50. */
+/** The accuracy after `current`, wrapping the last back round to the first. */
 export function nextAccuracy(current: Accuracy): Accuracy {
   const index = ACCURACY_OPTIONS.indexOf(current);
   return ACCURACY_OPTIONS[(index + 1) % ACCURACY_OPTIONS.length];
