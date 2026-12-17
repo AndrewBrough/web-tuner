@@ -41,7 +41,7 @@ export function Tuner() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center overflow-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <main className="mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))]">
       {source.showDemo && (
         <DemoPitchSlider
           value={source.demoFrequency}

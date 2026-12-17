@@ -21,6 +21,8 @@ body {
   min-height: 100dvh;
   background: var(--color-bg);
   color: var(--color-ink);
+  /* The desktop pitch scale is 100vw wide; don't let the scrollbar width add a sideways scroll. */
+  overflow-x: clip;
   font-family: var(--font-serif);
   -webkit-tap-highlight-color: transparent;
 }

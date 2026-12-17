@@ -7,6 +7,15 @@
   overflow: hidden;
 }
 
+/* Desktop: break out of the narrow column to span the whole window.
+   The strip keeps its px-per-semitone, so a wider window just shows more notes. */
+@media (min-width: 48rem) {
+  .scale {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+}
+
 .strip {
   position: absolute;
   inset: 0 auto 0 0;
