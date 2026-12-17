@@ -51,6 +51,7 @@ export function TuningDialogs({
       <NameTuningModal
         open={open === "name"}
         defaultName={`Custom ${customCount + 1}`}
+        takenNames={tunings.map((option) => option.name)}
         onSave={(name) => {
           createTuning(name);
           setOpen(null);
