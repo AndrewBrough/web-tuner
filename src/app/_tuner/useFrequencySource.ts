@@ -10,6 +10,7 @@ export const DEMO_TOGGLE_KEY = "d";
 /**
  * Picks where the tuner's frequency comes from: the demo slider while
  * it's shown, else the mic once it's listening, else the target note.
+ * `live` is true while either the slider or the mic drives it.
  */
 export function useFrequencySource(fallbackFrequency: number) {
   const mic = usePitch();
@@ -19,7 +20,16 @@ export function useFrequencySource(fallbackFrequency: number) {
   const frequency = showDemo
     ? demoFrequency
     : (mic.frequency ?? fallbackFrequency);
-  const hearing = showDemo || (mic.status === "listening" && mic.hearing);
+  const live = showDemo || mic.status === "listening";
+  const hearing = live && (showDemo || mic.hearing);
 
-  return { mic, frequency, hearing, showDemo, demoFrequency, setDemoFrequency };
+  return {
+    mic,
+    frequency,
+    hearing,
+    live,
+    showDemo,
+    demoFrequency,
+    setDemoFrequency,
+  };
 }

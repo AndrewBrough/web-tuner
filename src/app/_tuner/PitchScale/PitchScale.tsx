@@ -6,6 +6,7 @@ import type { GuitarString } from "@/lib/tunings";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
 import { ScaleTicks } from "./ScaleTicks";
 import { useNotePlayer } from "./useNotePlayer";
+import { RETURN_MS, useScaleScroll } from "./useScaleScroll";
 import { overlapsPin, pinSideFor, SCALE_NOTES, xForMidi } from "./scaleGeometry";
 import styles from "./PitchScale.module.css";
 
@@ -14,22 +15,31 @@ type PitchScaleProps = {
   strings: GuitarString[];
   focusedIndex: number;
   inTune: boolean;
+  /** When true (mic off) the user can slide the scale around. */
+  scrollable: boolean;
 };
 
 /**
  * A ruler of ticks and every semitone's note and Hz that slides so the
  * live pitch sits under the fixed centre line. The focused note pins to the nearest edge
- * while it is off screen. Tapping a note plucks it.
+ * while it is off screen. Tapping a note plucks it. While `scrollable` the
+ * scale can be slid by wheel, trackpad or a drag on the ticks.
  */
 export function PitchScale({
   frequency,
   strings,
   focusedIndex,
   inTune,
+  scrollable,
 }: PitchScaleProps) {
   const [ref, width] = useElementWidth<HTMLElement>();
   const { playingMidi, play } = useNotePlayer();
-  const offset = width / 2 - xForMidi(midiForFrequency(frequency));
+  const { centreMidi, returning } = useScaleScroll(
+    ref,
+    midiForFrequency(frequency),
+    scrollable,
+  );
+  const offset = width / 2 - xForMidi(centreMidi);
   const focused = strings[focusedIndex];
   const pinSide = pinSideFor(xForMidi(focused.midi) + offset, width);
   const tuningMidis = new Set(strings.map((guitarString) => guitarString.midi));
@@ -37,7 +47,7 @@ export function PitchScale({
   return (
     <section
       ref={ref}
-      className={styles.scale}
+      className={`${styles.scale} ${scrollable ? styles.scrollable : ""}`}
       aria-label={`Pitch scale, target ${noteName(focused.midi)}`}
     >
       <span
@@ -49,6 +59,7 @@ export function PitchScale({
         style={{
           transform: `translate3d(${offset}px, 0, 0)`,
           visibility: width ? "visible" : "hidden",
+          transition: returning ? `transform ${RETURN_MS}ms ease-out` : "none",
         }}
       >
         <ScaleTicks />

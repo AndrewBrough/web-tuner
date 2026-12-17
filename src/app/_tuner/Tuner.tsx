@@ -55,6 +55,7 @@ export function Tuner() {
           strings={tuning.strings}
           focusedIndex={focusedIndex}
           inTune={inTune}
+          scrollable={!source.live}
         />
       </div>
       <MicPrompt status={source.mic.status} onStart={source.mic.start} />

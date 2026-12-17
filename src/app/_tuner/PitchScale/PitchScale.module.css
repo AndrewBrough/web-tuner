@@ -16,6 +16,14 @@
   }
 }
 
+/* Mic off: horizontal drags slide the scale; vertical ones still scroll the page. */
+.scrollable {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .strip {
   position: absolute;
   inset: 0 auto 0 0;
