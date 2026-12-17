@@ -1,5 +1,8 @@
 .dialog {
   width: min(22rem, calc(100% - 2rem));
+  /* 2rem clear above and below at full height; longer content scrolls. */
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
   margin: auto;
   padding: 0;
   border: 0;

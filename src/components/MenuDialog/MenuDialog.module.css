@@ -1,12 +1,9 @@
-/* Grows past the modal's usual width for long tuning names, and scrolls
-   when the list is taller than the screen. */
+/* Grows past the modal's usual width for long tuning names. */
 /* dialog.menu outranks the Modal's .dialog whatever order the CSS loads in. */
 dialog.menu {
   width: fit-content;
   min-width: min(22rem, calc(100% - 2rem));
   max-width: calc(100% - 2rem);
-  max-height: calc(100dvh - 2rem);
-  overflow-y: auto;
 }
 
 .list {
