@@ -11,6 +11,15 @@ export const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem(${JSON
   THEME_STORAGE_KEY,
 )})==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()`;
 
+/** The saved theme, or light when nothing is saved or storage is blocked. */
+export function savedTheme(): Theme {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
 export function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }

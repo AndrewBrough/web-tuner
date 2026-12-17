@@ -12,6 +12,9 @@ const averiaSerif = Averia_Serif_Libre({
 export const metadata: Metadata = {
   title: "Web Tuner",
   description: "A simple, mobile-first tuner for your guitar.",
+  // Stops iOS Safari turning numbers (e.g. Hz readings) into phone links,
+  // which changes the HTML before React hydrates.
+  formatDetection: { telephone: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

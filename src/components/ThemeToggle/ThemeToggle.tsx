@@ -1,6 +1,7 @@
 "use client";
 
-import { currentTheme, setTheme } from "@/lib/theme";
+import { useLayoutEffect } from "react";
+import { currentTheme, savedTheme, setTheme } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
 /**
@@ -9,6 +10,14 @@ import styles from "./ThemeToggle.module.css";
  * on first paint without waiting for React.
  */
 export function ThemeToggle({ className }: { className?: string }) {
+  // The head script sets the theme before first paint, but if React has to
+  // re-render the page from scratch (a hydration mismatch, which Safari can
+  // trigger) it rebuilds <html> and drops data-theme. Re-apply it before
+  // paint so the saved theme always wins.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = savedTheme();
+  }, []);
+
   function toggle() {
     setTheme(currentTheme() === "dark" ? "light" : "dark");
   }
