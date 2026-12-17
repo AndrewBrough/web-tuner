@@ -52,18 +52,21 @@ export function overlapsPin(x: number, side: PinSide, width: number) {
   return Math.abs(x - pinX) < LABEL_CLEARANCE;
 }
 
+/** Centre line width inside the in-tune window, in rem (7px). */
+export const LINE_MIN_WIDTH_REM = 0.4375;
+/** Centre line width at LINE_WIDEST_CENTS or more off pitch, in rem. */
+export const LINE_MAX_WIDTH_REM = 2.1875;
 /** Cents off at which the centre line reaches its widest. */
 const LINE_WIDEST_CENTS = 50;
-/** Widest centre line, as a multiple of its in-tune width. */
-const LINE_MAX_SCALE = 5;
 
 /**
- * Horizontal scale for the centre line: 1 inside the in-tune window,
- * growing linearly to LINE_MAX_SCALE at LINE_WIDEST_CENTS or more.
+ * Horizontal scale for the centre line (drawn at LINE_MIN_WIDTH_REM):
+ * 1 inside the in-tune window, growing linearly to the max width at
+ * LINE_WIDEST_CENTS or more.
  */
 export function centreLineScale(cents: number) {
   const off = Math.abs(cents) - IN_TUNE_CENTS;
   if (!(off > 0)) return 1;
   const t = Math.min(off / (LINE_WIDEST_CENTS - IN_TUNE_CENTS), 1);
-  return 1 + t * (LINE_MAX_SCALE - 1);
+  return 1 + t * (LINE_MAX_WIDTH_REM / LINE_MIN_WIDTH_REM - 1);
 }

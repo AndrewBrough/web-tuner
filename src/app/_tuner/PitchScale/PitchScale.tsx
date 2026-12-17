@@ -9,6 +9,7 @@ import { useNotePlayer } from "./useNotePlayer";
 import { RETURN_MS, useScaleScroll } from "./useScaleScroll";
 import {
   centreLineScale,
+  LINE_MIN_WIDTH_REM,
   overlapsPin,
   pinSideFor,
   SCALE_NOTES,
@@ -59,7 +60,10 @@ export function PitchScale({
     >
       <span
         className={`${styles.centerLine} ${inTune ? styles.inTune : ""}`}
-        style={{ transform: `translateX(-50%) scaleX(${lineScale})` }}
+        style={{
+          width: `${LINE_MIN_WIDTH_REM}rem`,
+          transform: `translateX(-50%) scaleX(${lineScale})`,
+        }}
         aria-hidden="true"
       />
       <div

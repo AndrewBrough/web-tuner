@@ -34,7 +34,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 0.4375rem;
+  /* Width comes from LINE_MIN_WIDTH_REM in scaleGeometry.ts. */
   height: 12.5rem;
   background: var(--color-warning);
   /* Widened inline by how far off pitch we are (centreLineScale). */
