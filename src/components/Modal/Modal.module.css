@@ -4,7 +4,7 @@
   padding: 0;
   border: 0;
   border-radius: 1.5rem;
-  background: var(--color-bg);
+  background: var(--color-bg-modal);
   color: var(--color-ink);
   box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--color-ink) 20%, transparent);
 }
