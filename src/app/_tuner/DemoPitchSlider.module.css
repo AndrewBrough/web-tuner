@@ -1,0 +1,47 @@
+/* Spans the whole screen width, flush with the top. On iOS it also fills
+   the space under the browser's top bar, with the value kept below it. */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(env(safe-area-inset-top) + var(--demo-bar-height));
+  padding-top: env(safe-area-inset-top);
+  overflow: hidden;
+  background: var(--color-demo-track);
+  cursor: ew-resize;
+  /* Drags move the slider instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-demo-fill);
+  transform-origin: left;
+}
+
+.value {
+  position: relative;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Only here for the keyboard and screen readers; the bar takes touches. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bar:has(.input:focus-visible) {
+  outline: 3px solid var(--color-note);
+  outline-offset: -3px;
+}

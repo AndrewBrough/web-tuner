@@ -15,6 +15,9 @@
   --color-fill: #f0dcbd;
   --color-warning: #e17383;
   --color-success: #73ffc2;
+  /* Demo slider: its filled part, and the see-through bar behind it. */
+  --color-demo-fill: #ffffff;
+  --color-demo-track: #ffffff80;
   --font-serif: var(--font-averia), Georgia, serif;
 }
 
@@ -30,6 +33,9 @@
   /* Deeper red and green so they don't glare on the dark bg. */
   --color-warning: #b8505f;
   --color-success: #2fae7a;
+  /* Thinner white, so the light ink still reads on top of it. */
+  --color-demo-fill: #ffffff40;
+  --color-demo-track: #ffffff1f;
   color-scheme: dark;
 }
 
@@ -41,6 +47,7 @@
    note, the start button). Set --pulse-from / --pulse-to to change how far
    it grows. Plain CSS variable so CSS modules can share the keyframes. */
 :root {
+  --demo-bar-height: 3rem;
   --animate-glow-pulse: glow-pulse 1.4s ease-in-out infinite alternate;
 }
 

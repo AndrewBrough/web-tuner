@@ -40,9 +40,9 @@ export function Tuner() {
   }
 
   return (
-    <main className={`${hydrated ? "" : "until-hydrated"} mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pt-[env(safe-area-inset-top)] pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
-      <ThemeToggle className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
-      <OptionsControl className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] z-10" />
+    <main className={`${hydrated ? "" : "until-hydrated"} ${source.showDemo ? "[--top-bar:var(--demo-bar-height)]" : "[--top-bar:0rem]"} mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pt-[calc(env(safe-area-inset-top)+var(--top-bar))] pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
+      <ThemeToggle className="visible fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+var(--top-bar))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
+      <OptionsControl className="visible fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+var(--top-bar))] right-[max(0.5rem,env(safe-area-inset-right))] z-10" />
       {source.showDemo && (
         <DemoPitchSlider
           value={source.demoFrequency}

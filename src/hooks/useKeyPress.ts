@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 /**
- * Toggles a boolean when a single key is pressed, ignoring presses with
+ * Calls `onPress` when a single key is pressed, ignoring presses with
  * modifiers or while typing in a form field.
  */
-export function useKeyToggle(key: string, initial = false) {
-  const [on, setOn] = useState(initial);
+export function useKeyPress(key: string, onPress: () => void) {
+  const press = useEffectEvent(onPress);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -20,12 +20,10 @@ export function useKeyToggle(key: string, initial = false) {
         target.closest("input, textarea, select, [contenteditable]");
       if (typing) return;
 
-      setOn((value) => !value);
+      press();
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [key]);
-
-  return on;
 }

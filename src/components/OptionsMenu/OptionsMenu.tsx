@@ -10,6 +10,7 @@ type OptionsMenuProps = {
   settings: Settings;
   /** Steps Accuracy on to its next value. */
   onCycleAccuracy: () => void;
+  onToggleDemoSlider: () => void;
   onClose: () => void;
 };
 
@@ -18,6 +19,7 @@ export function OptionsMenu({
   open,
   settings,
   onCycleAccuracy,
+  onToggleDemoSlider,
   onClose,
 }: OptionsMenuProps) {
   return (
@@ -26,6 +28,20 @@ export function OptionsMenu({
         <Button size="lg" bounce onClick={onCycleAccuracy}>
           Accuracy
           <span className={styles.value}>{settings.accuracyCents} cents</span>
+        </Button>
+      </li>
+      <li className={styles.developer}>
+        <h3 className={styles.heading}>Developer Settings</h3>
+        <Button
+          size="lg"
+          bounce
+          onClick={onToggleDemoSlider}
+          aria-pressed={settings.demoSlider}
+        >
+          Demo slider
+          <span className={styles.value}>
+            {settings.demoSlider ? "On" : "Off"}
+          </span>
         </Button>
       </li>
     </MenuDialog>

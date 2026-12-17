@@ -10,10 +10,13 @@ export type Accuracy = (typeof ACCURACY_OPTIONS)[number];
 
 export type Settings = {
   accuracyCents: Accuracy;
+  /** Developer setting: the demo slider drives the tuner, not the mic. */
+  demoSlider: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
   accuracyCents: 50,
+  demoSlider: false,
 };
 
 const STORAGE_KEY = "web-tuner:settings";
@@ -41,6 +44,7 @@ function parse(raw: string | null): Settings {
     const accuracy = ACCURACY_OPTIONS.find((a) => a === saved?.accuracyCents);
     return {
       accuracyCents: accuracy ?? DEFAULT_SETTINGS.accuracyCents,
+      demoSlider: saved?.demoSlider === true,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -83,6 +87,11 @@ export function updateSettings(change: Partial<Settings>) {
     memoryRaw = raw;
   }
   listeners.forEach((listener) => listener());
+}
+
+/** Shows the demo slider if it's hidden, and the other way round. */
+export function toggleDemoSlider() {
+  updateSettings({ demoSlider: !getSettings().demoSlider });
 }
 
 /** The accuracy after `current`, wrapping the last back round to the first. */

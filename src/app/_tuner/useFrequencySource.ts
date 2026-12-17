@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useKeyToggle } from "@/hooks/useKeyToggle";
+import { useKeyPress } from "@/hooks/useKeyPress";
 import { usePitch } from "@/hooks/usePitch";
+import { useSettings } from "@/hooks/useSettings";
+import { toggleDemoSlider } from "@/lib/settings";
 
-/** Press this key to show or hide the demo pitch slider. */
+/** Same as the Demo slider button in Options, for keyboards. */
 export const DEMO_TOGGLE_KEY = "d";
 
 /**
@@ -14,7 +16,8 @@ export const DEMO_TOGGLE_KEY = "d";
  */
 export function useFrequencySource(fallbackFrequency: number) {
   const mic = usePitch();
-  const showDemo = useKeyToggle(DEMO_TOGGLE_KEY);
+  const { demoSlider: showDemo } = useSettings();
+  useKeyPress(DEMO_TOGGLE_KEY, toggleDemoSlider);
   const [demoFrequency, setDemoFrequency] = useState(305.1);
 
   const frequency = showDemo
