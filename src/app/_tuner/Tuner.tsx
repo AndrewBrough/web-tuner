@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { TuningTab } from "@/components/TuningTab/TuningTab";
 import { centsBetween, IN_TUNE_CENTS } from "@/lib/music";
@@ -18,6 +19,9 @@ export function Tuner() {
   const tunings = useTunings();
   const { tuning } = tunings;
   const [focusedIndex, setFocusedIndex] = useState(5);
+  // The tuning comes from the URL and localStorage, which the static HTML
+  // can't know, so hide the tuner until the client has resolved it.
+  const hydrated = useHydrated();
   const [modal, setModal] = useState<OpenDialog>(null);
 
   const target = tuning.strings[focusedIndex];
@@ -33,8 +37,8 @@ export function Tuner() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      <ThemeToggle className="fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
+    <main className={`${hydrated ? "" : "invisible"} mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
+      <ThemeToggle className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
       {source.showDemo && (
         <DemoPitchSlider
           value={source.demoFrequency}
