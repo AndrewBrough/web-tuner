@@ -2,10 +2,15 @@
 
 import { type RefObject, useEffect, useState } from "react";
 import { startGlide } from "./glide";
-import { MAX_MIDI, MIN_MIDI, PX_PER_SEMITONE } from "./scaleGeometry";
+import {
+  MAX_MIDI,
+  MIN_MIDI,
+  PX_PER_SEMITONE,
+  SCALE_SMOOTH_MS,
+} from "./scaleGeometry";
 
 /** How long the scale takes to slide back to the live pitch, in ms. */
-export const RETURN_MS = 350;
+const RETURN_MS = 350;
 
 const clampMidi = (midi: number) =>
   Math.min(MAX_MIDI, Math.max(MIN_MIDI, midi));
@@ -16,7 +21,7 @@ type Drag = { id: number; x: number; time: number; velocity: number };
  * While `enabled`, the scale slides with the wheel or trackpad anywhere over
  * it, or a drag that starts on the ticks (the note buttons keep their taps).
  * Returns the note to centre: the scrolled one, else `followMidi`. Changing
- * either input lets go of the scroll; `returning` is true while it slides back.
+ * either input lets go of the scroll. `transition` is the strip's CSS transition.
  */
 export function useScaleScroll(
   ref: RefObject<HTMLElement | null>,
@@ -101,5 +106,8 @@ export function useScaleScroll(
     };
   }, [ref, followMidi, enabled]);
 
-  return { centreMidi: viewMidi ?? followMidi, returning };
+  // Ease towards the pitch or back from a scroll; track a drag or wheel directly.
+  const easeMs = returning ? RETURN_MS : viewMidi === null ? SCALE_SMOOTH_MS : 0;
+  const transition = easeMs ? `transform ${easeMs}ms ease-out` : "none";
+  return { centreMidi: viewMidi ?? followMidi, transition };
 }

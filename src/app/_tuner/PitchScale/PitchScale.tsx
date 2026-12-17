@@ -6,7 +6,7 @@ import type { GuitarString } from "@/lib/tunings";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
 import { ScaleTicks } from "./ScaleTicks";
 import { useNotePlayer } from "./useNotePlayer";
-import { RETURN_MS, useScaleScroll } from "./useScaleScroll";
+import { useScaleScroll } from "./useScaleScroll";
 import {
   centreLineScale,
   LINE_MIN_WIDTH_REM,
@@ -42,7 +42,7 @@ export function PitchScale({
 }: PitchScaleProps) {
   const [ref, width] = useElementWidth<HTMLElement>();
   const { playingMidi, play } = useNotePlayer();
-  const { centreMidi, returning } = useScaleScroll(
+  const { centreMidi, transition } = useScaleScroll(
     ref,
     midiForFrequency(frequency),
     scrollable,
@@ -76,7 +76,7 @@ export function PitchScale({
         style={{
           transform: `translate3d(${offset}px, 0, 0)`,
           visibility: width ? "visible" : "hidden",
-          transition: returning ? `transform ${RETURN_MS}ms ease-out` : "none",
+          transition,
         }}
       >
         <ScaleTicks focusedMidi={focused.midi} />

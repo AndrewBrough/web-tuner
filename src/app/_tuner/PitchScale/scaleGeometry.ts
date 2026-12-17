@@ -7,6 +7,12 @@ import type { GuitarString } from "@/lib/tunings";
  */
 export const PX_PER_SEMITONE = 72;
 
+/**
+ * How long the scale takes to ease to a new pitch while following the mic
+ * or demo slider, in ms. Higher is smoother but lags the pitch more.
+ */
+export const SCALE_SMOOTH_MS = 250;
+
 /** Range drawn on the scale: E1 to E5, well beyond guitar range. */
 export const MIN_MIDI = 28;
 export const MAX_MIDI = 76;
