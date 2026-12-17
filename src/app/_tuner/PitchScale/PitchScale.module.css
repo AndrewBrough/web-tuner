@@ -97,6 +97,14 @@
   left: calc(100% - 2.5rem);
 }
 
+.outer {
+  opacity: 0.55;
+}
+
+.outer .letter {
+  font-size: 1rem;
+}
+
 .hidden {
   visibility: hidden;
 }
