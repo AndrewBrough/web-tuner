@@ -1,4 +1,5 @@
 import { Button } from "../Button/Button";
+import { TuningName } from "../TuningName/TuningName";
 import styles from "./TuningTab.module.css";
 
 type TuningTabProps = {
@@ -16,7 +17,7 @@ export function TuningTab({ name, open, onClick }: TuningTabProps) {
       aria-haspopup="dialog"
       aria-expanded={open}
     >
-      {name}
+      <TuningName name={name} />
       <svg
         className={`${styles.caret} ${open ? styles.open : ""}`}
         viewBox="0 0 12 12"

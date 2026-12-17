@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { InfoTooltip } from "@/components/InfoTooltip/InfoTooltip";
+import { shownName } from "@/lib/tuningNames";
 
 type BaseTuningFieldProps = {
   options: { id: string; name: string }[];
@@ -23,7 +24,7 @@ export function BaseTuningField({ options, value, onChange }: BaseTuningFieldPro
         >
           {options.map((option) => (
             <option key={option.id} value={option.id}>
-              {option.name}
+              {shownName(option.name)}
             </option>
           ))}
         </select>

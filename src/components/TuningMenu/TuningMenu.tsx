@@ -2,6 +2,7 @@
 
 import { Button } from "../Button/Button";
 import { Divider } from "../Divider/Divider";
+import { TuningName } from "../TuningName/TuningName";
 import { MenuDialog } from "../MenuDialog/MenuDialog";
 import styles from "./TuningMenu.module.css";
 
@@ -72,7 +73,7 @@ export function TuningMenu({
                 aria-current={selected || undefined}
                 onClick={() => onSelect(option.id)}
               >
-                {option.name}
+                <TuningName name={option.name} />
               </Button>
               {selected && option.custom && onEdit && (
                 <Button

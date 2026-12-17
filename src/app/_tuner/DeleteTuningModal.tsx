@@ -1,4 +1,5 @@
 import { Modal } from "@/components/Modal/Modal";
+import { shownName } from "@/lib/tuningNames";
 
 type DeleteTuningModalProps = {
   open: boolean;
@@ -17,7 +18,7 @@ export function DeleteTuningModal({
   return (
     <Modal
       open={open}
-      title={`Delete “${name}”?`}
+      title={`Delete “${shownName(name)}”?`}
       saveLabel="Yes"
       cancelLabel="No"
       onSave={onConfirm}

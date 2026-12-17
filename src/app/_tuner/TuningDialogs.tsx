@@ -1,6 +1,7 @@
 "use client";
 
 import { TuningMenu } from "@/components/TuningMenu/TuningMenu";
+import { shownName } from "@/lib/tuningNames";
 import { TUNINGS } from "@/lib/tunings";
 import { DeleteTuningModal } from "./DeleteTuningModal";
 import { NameTuningModal } from "./NameTuningModal";
@@ -69,7 +70,7 @@ export function TuningDialogs({
       />
       <NameTuningModal
         open={open === "rename"}
-        title={`Rename "${tuning.name}"`}
+        title={`Rename "${shownName(tuning.name)}"`}
         defaultName={tuning.name}
         takenNames={otherNames}
         onSave={(name) => {

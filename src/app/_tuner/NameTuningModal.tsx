@@ -3,6 +3,7 @@
 import { Modal } from "@/components/Modal/Modal";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useId, useState } from "react";
+import { MAX_NAME_INPUT_CHARS } from "@/lib/tuningNames";
 import { BaseTuningField } from "./BaseTuningField";
 
 type NameTuningModalProps = {
@@ -65,7 +66,7 @@ export function NameTuningModal({
         <input
           type="text"
           value={name}
-          maxLength={30}
+          maxLength={MAX_NAME_INPUT_CHARS}
           placeholder={`e.g. ${defaultName}`}
           autoComplete="off"
           aria-invalid={showWarning || undefined}
