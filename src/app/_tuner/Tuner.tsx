@@ -8,6 +8,7 @@ import { centsBetween, IN_TUNE_CENTS } from "@/lib/music";
 import { DemoPitchSlider } from "./DemoPitchSlider";
 import { FrequencyReadout } from "./FrequencyReadout";
 import { MicPrompt } from "./MicPrompt";
+import { OptionsControl } from "./OptionsControl";
 import { PitchScale } from "./PitchScale/PitchScale";
 import { StringRow } from "./StringRow";
 import { type OpenDialog, TuningDialogs } from "./TuningDialogs";
@@ -39,6 +40,7 @@ export function Tuner() {
   return (
     <main className={`${hydrated ? "" : "invisible"} mx-auto flex min-h-dvh max-w-[30rem] flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
       <ThemeToggle className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-10" />
+      <OptionsControl className="visible fixed top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] z-10" />
       {source.showDemo && (
         <DemoPitchSlider
           value={source.demoFrequency}

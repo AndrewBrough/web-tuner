@@ -1,6 +1,7 @@
 "use client";
 
 import { useElementWidth } from "@/hooks/useElementWidth";
+import { useSettings } from "@/hooks/useSettings";
 import { centsBetween, midiForFrequency, noteName } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 import { ScaleNoteLabel } from "./ScaleNoteLabel";
@@ -41,6 +42,7 @@ export function PitchScale({
   scrollable,
 }: PitchScaleProps) {
   const [ref, width] = useElementWidth<HTMLElement>();
+  const { accuracyCents } = useSettings();
   const { playingMidi, play } = useNotePlayer();
   const { centreMidi, transition } = useScaleScroll(
     ref,
@@ -53,6 +55,7 @@ export function PitchScale({
   const lineScale = centreLineScale(
     centsBetween(frequency, focused.frequency),
     width,
+    accuracyCents,
   );
   const tuningMidis = new Set(strings.map((guitarString) => guitarString.midi));
 

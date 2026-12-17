@@ -8,17 +8,26 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
    */
   variant?: "plain" | "filled" | "go" | "stop";
   size?: "md" | "lg";
+  /** Springy shrink-and-grow on press. Always on for "go" and "stop". */
+  bounce?: boolean;
 };
 
 /** Rounded pill button that grows with its content. */
 export function Button({
   variant = "plain",
   size = "md",
+  bounce = false,
   type = "button",
   className,
   ...props
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], styles[size], className]
+  const classes = [
+    styles.button,
+    styles[variant],
+    styles[size],
+    bounce && styles.bounce,
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 

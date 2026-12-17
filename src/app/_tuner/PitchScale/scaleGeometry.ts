@@ -70,20 +70,22 @@ const DESKTOP_MIN_PX = 768;
  * smoother but lags behind the pitch more.
  */
 export const LINE_SMOOTH_MS = 400;
-/** Cents off at which the centre line reaches its widest. */
-const LINE_WIDEST_CENTS = 150;
 
 /**
  * Horizontal scale for the centre line (drawn at LINE_MIN_WIDTH_REM):
- * 1 inside the in-tune window, growing linearly until at LINE_WIDEST_CENTS
- * or more it covers its max share of the scale's width.
+ * 1 inside the in-tune window, growing linearly until at `widestCents`
+ * (the Accuracy setting) or more it covers its max share of the scale's width.
  */
-export function centreLineScale(cents: number, scaleWidth: number) {
+export function centreLineScale(
+  cents: number,
+  scaleWidth: number,
+  widestCents: number,
+) {
   const off = Math.abs(cents) - IN_TUNE_CENTS;
   if (!(off > 0) || !scaleWidth) return 1;
   const share =
     scaleWidth >= DESKTOP_MIN_PX ? LINE_MAX_SHARE_DESKTOP : LINE_MAX_SHARE_MOBILE;
   const maxScale = Math.max((scaleWidth * share) / (LINE_MIN_WIDTH_REM * 16), 1);
-  const t = Math.min(off / (LINE_WIDEST_CENTS - IN_TUNE_CENTS), 1);
+  const t = Math.min(off / (widestCents - IN_TUNE_CENTS), 1);
   return 1 + t * (maxScale - 1);
 }
