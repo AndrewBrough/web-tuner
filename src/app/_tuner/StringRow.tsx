@@ -1,5 +1,5 @@
 import { NoteButton } from "@/components/NoteButton/NoteButton";
-import { noteLetter, noteName } from "@/lib/music";
+import { noteLetter, noteName, noteOctave } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 
 type StringRowProps = {
@@ -29,6 +29,7 @@ export function StringRow({ strings, focusedIndex, editable, onTap }: StringRowP
           <NoteButton
             key={index}
             letter={noteLetter(guitarString.midi)}
+            octave={noteOctave(guitarString.midi)}
             label={`${stringLabel(index, strings.length)}, ${noteName(guitarString.midi)}${hint}`}
             focused={focused}
             onClick={() => onTap(index)}

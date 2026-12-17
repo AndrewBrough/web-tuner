@@ -1,4 +1,4 @@
-import { formatHz, noteLetter } from "@/lib/music";
+import { formatHz, noteLetter, noteOctave } from "@/lib/music";
 import type { GuitarString } from "@/lib/tunings";
 import styles from "./PitchScale.module.css";
 
@@ -11,7 +11,7 @@ type ScaleNoteLabelProps = {
   hidden?: boolean;
 };
 
-/** A string's note letter with its real frequency underneath. */
+/** A string's note and octave with its real frequency underneath. */
 export function ScaleNoteLabel({
   guitarString,
   focused,
@@ -30,7 +30,12 @@ export function ScaleNoteLabel({
 
   return (
     <span className={classes} style={x === undefined ? undefined : { left: x }}>
-      <span className={styles.letter}>{noteLetter(guitarString.midi)}</span>
+      <span className={styles.letter}>
+        <span>
+          {noteLetter(guitarString.midi)}
+          <span className={styles.octave}>{noteOctave(guitarString.midi)}</span>
+        </span>
+      </span>
       <span className={styles.hz}>{formatHz(guitarString.frequency)}</span>
     </span>
   );

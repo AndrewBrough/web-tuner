@@ -61,6 +61,11 @@
   font-size: 1.25rem;
 }
 
+.octave {
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
 .hz {
   font-size: 0.875rem;
 }

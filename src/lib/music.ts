@@ -31,10 +31,14 @@ export function noteLetter(midi: number) {
   return NOTE_NAMES[pitchClass];
 }
 
+/** Octave number in scientific pitch notation, e.g. 2 for E2. */
+export function noteOctave(midi: number) {
+  return Math.floor(Math.round(midi) / 12) - 1;
+}
+
 /** Scientific pitch name, e.g. "E2". */
 export function noteName(midi: number) {
-  const rounded = Math.round(midi);
-  return `${noteLetter(rounded)}${Math.floor(rounded / 12) - 1}`;
+  return `${noteLetter(midi)}${noteOctave(midi)}`;
 }
 
 export function centsBetween(frequency: number, target: number) {

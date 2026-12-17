@@ -23,3 +23,8 @@
 .focused {
   background: color-mix(in srgb, var(--color-note) 30%, transparent);
 }
+
+.octave {
+  font-size: 0.6em;
+  font-weight: 400;
+}
