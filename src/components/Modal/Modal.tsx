@@ -2,6 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 import { useModalDialog } from "@/hooks/useModalDialog";
+import { useVisualViewport } from "@/hooks/useVisualViewport";
 import { Button } from "../Button/Button";
 import styles from "./Modal.module.css";
 
@@ -24,7 +25,7 @@ type ModalProps = {
 /**
  * Centred card with a title, optional fields and Cancel / Save buttons (when
  * onSave is given). Uses a native modal <dialog>: Escape or a backdrop tap
- * cancels.
+ * cancels. Centres in the space left above a mobile keyboard.
  */
 export function Modal({
   open,
@@ -39,6 +40,8 @@ export function Modal({
   className,
 }: ModalProps) {
   const dialogRef = useModalDialog(open, focusSelector);
+  // Keeps the card centred above an on-screen keyboard.
+  useVisualViewport(dialogRef, open);
 
   function submit(event: FormEvent) {
     event.preventDefault();

@@ -1,9 +1,15 @@
 .dialog {
   width: min(22rem, calc(100% - 2rem));
-  /* 2rem clear above and below at full height; longer content scrolls. */
-  max-height: calc(100dvh - 4rem);
+  /*
+   * Centred in the visible area: --vv-top / --vv-height track the space
+   * above a mobile keyboard (useVisualViewport); without them it is the
+   * whole screen. 2rem clear above and below; longer content scrolls.
+   */
+  inset: var(--vv-top, 0px) 0 auto;
+  max-height: calc(var(--vv-height, 100dvh) - 4rem);
   overflow-y: auto;
-  margin: auto;
+  margin: 0 auto;
+  translate: 0 calc((var(--vv-height, 100dvh) - 100%) / 2);
   padding: 0;
   border: 0;
   border-radius: 1.5rem;
