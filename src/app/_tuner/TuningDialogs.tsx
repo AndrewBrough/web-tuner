@@ -7,7 +7,7 @@ import { StringNoteModal } from "./StringNoteModal";
 import { stringLabel } from "./StringRow";
 import type { useTunings } from "./useTunings";
 
-export type OpenDialog = "menu" | "name" | "note" | "delete" | null;
+export type OpenDialog = "menu" | "name" | "rename" | "note" | "delete" | null;
 
 type TuningDialogsProps = ReturnType<typeof useTunings> & {
   open: OpenDialog;
@@ -25,6 +25,7 @@ export function TuningDialogs({
   selectTuning,
   createTuning,
   setStringNote,
+  renameTuning,
   deleteTuning,
 }: TuningDialogsProps) {
   // A dialog's close event arrives after the next one may have opened, so
@@ -33,6 +34,9 @@ export function TuningDialogs({
     setOpen((current) => (current === which ? next : current));
   const target = tuning.strings[focusedIndex];
   const customCount = tunings.filter((option) => option.custom).length;
+  const names = tunings.map((option) => option.name);
+  // Renaming may keep the current name (or change its case).
+  const otherNames = names.filter((name) => name !== tuning.name);
 
   return (
     <>
@@ -46,17 +50,30 @@ export function TuningDialogs({
         }}
         onCreate={() => setOpen("name")}
         onDelete={() => setOpen("delete")}
+        onEdit={() => setOpen("rename")}
         onClose={closeTo("menu")}
       />
       <NameTuningModal
         open={open === "name"}
+        title="Custom tuning"
         defaultName={`Custom ${customCount + 1}`}
-        takenNames={tunings.map((option) => option.name)}
+        takenNames={names}
         onSave={(name) => {
           createTuning(name);
           setOpen(null);
         }}
         onCancel={closeTo("name")}
+      />
+      <NameTuningModal
+        open={open === "rename"}
+        title="Rename tuning"
+        defaultName={tuning.name}
+        takenNames={otherNames}
+        onSave={(name) => {
+          renameTuning(name);
+          setOpen(null);
+        }}
+        onCancel={closeTo("rename", "menu")}
       />
       <StringNoteModal
         open={open === "note"}

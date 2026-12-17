@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Modal } from "@/components/Modal/Modal";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 type NameTuningModalProps = {
   open: boolean;
+  title: string;
   /** Pre-filled name, e.g. "Custom 6". */
   defaultName: string;
   /** Names already in use, presets included. Matched ignoring case. */
@@ -17,15 +18,17 @@ type NameTuningModalProps = {
 /** Wait this long after typing stops before warning about a taken name. */
 const WARNING_DELAY_MS = 500;
 
-/** Asks for a name for a new custom tuning, pre-filled and selected. */
+/** Asks for a custom tuning name, pre-filled and selected. */
 export function NameTuningModal({
   open,
+  title,
   defaultName,
   takenNames,
   onSave,
   onCancel,
 }: NameTuningModalProps) {
   // null until the user types, so the default stays current between opens.
+  const warningId = useId();
   const [draft, setDraft] = useState<string | null>(null);
   const name = draft ?? defaultName;
   const trimmed = name.trim();
@@ -44,7 +47,7 @@ export function NameTuningModal({
   return (
     <Modal
       open={open}
-      title="Custom tuning"
+      title={title}
       saveDisabled={!trimmed || taken}
       onSave={() => close(true)}
       onCancel={() => close(false)}
@@ -58,14 +61,14 @@ export function NameTuningModal({
           placeholder={`e.g. ${defaultName}`}
           autoComplete="off"
           aria-invalid={showWarning || undefined}
-          aria-describedby="tuning-name-warning"
+          aria-describedby={warningId}
           // Selected on focus so typing replaces the default name.
           onFocus={(event) => event.target.select()}
           onChange={(event) => setDraft(event.target.value)}
         />
       </label>
       <p
-        id="tuning-name-warning"
+        id={warningId}
         className="m-0 -mt-2 min-h-5 text-sm text-warning"
         aria-live="polite"
       >

@@ -18,6 +18,8 @@ type TuningMenuProps = {
   onCreate?: () => void;
   /** Shows a Delete button left of the selected option when it's custom. */
   onDelete?: (id: string) => void;
+  /** Shows an Edit button right of the selected option when it's custom. */
+  onEdit?: (id: string) => void;
 };
 
 /**
@@ -32,6 +34,7 @@ export function TuningMenu({
   onClose,
   onCreate,
   onDelete,
+  onEdit,
 }: TuningMenuProps) {
   const dialogRef = useModalDialog(open);
 
@@ -81,6 +84,15 @@ export function TuningMenu({
                 >
                   {option.name}
                 </Button>
+                {selected && option.custom && onEdit && (
+                  <Button
+                    className={styles.edit}
+                    aria-label={`Rename ${option.name}`}
+                    onClick={() => onEdit(option.id)}
+                  >
+                    Edit
+                  </Button>
+                )}
               </span>
             </li>
           );

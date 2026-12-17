@@ -116,3 +116,11 @@ export function setCustomTuningNote(id: string, index: number, midi: number) {
 export function removeCustomTuning(id: string) {
   write(parse(readRaw()).filter((tuning) => tuning.id !== id));
 }
+
+export function renameCustomTuning(id: string, name: string) {
+  write(
+    parse(readRaw()).map((tuning) =>
+      tuning.id === id ? { ...tuning, name } : tuning,
+    ),
+  );
+}

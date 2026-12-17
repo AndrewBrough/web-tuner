@@ -6,6 +6,7 @@ import {
   getCustomTunings,
   getServerCustomTunings,
   removeCustomTuning,
+  renameCustomTuning,
   setCustomTuningNote,
   subscribeCustomTunings,
 } from "@/lib/customTunings";
@@ -30,6 +31,10 @@ export function useTunings() {
     if (tuning.custom) setCustomTuningNote(tuning.id, index, midi);
   }
 
+  function renameTuning(name: string) {
+    if (tuning.custom) renameCustomTuning(tuning.id, name);
+  }
+
   /** Deletes the selected custom tuning and falls back to Standard. */
   function deleteTuning() {
     if (!tuning.custom) return;
@@ -43,6 +48,7 @@ export function useTunings() {
     selectTuning: setTuningId,
     createTuning,
     setStringNote,
+    renameTuning,
     deleteTuning,
   };
 }
