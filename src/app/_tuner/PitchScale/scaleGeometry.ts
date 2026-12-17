@@ -52,13 +52,18 @@ export function overlapsPin(x: number, side: PinSide, width: number) {
   return Math.abs(x - pinX) < LABEL_CLEARANCE;
 }
 
-/** Centre line width inside the in-tune window, in rem (7px). */
+/** Centre line width inside the in-tune window, in rem. */
 export const LINE_MIN_WIDTH_REM = 1;
 /** Widest centre line as a share of the scale's width: phones / desktop. */
 const LINE_MAX_SHARE_MOBILE = 1;
 const LINE_MAX_SHARE_DESKTOP = 0.5;
 /** Scale widths from here up count as desktop. Matches the CSS breakpoint. */
 const DESKTOP_MIN_PX = 768;
+/**
+ * How long the centre line takes to ease to a new width, in ms. Higher is
+ * smoother but lags behind the pitch more.
+ */
+export const LINE_SMOOTH_MS = 400;
 /** Cents off at which the centre line reaches its widest. */
 const LINE_WIDEST_CENTS = 150;
 

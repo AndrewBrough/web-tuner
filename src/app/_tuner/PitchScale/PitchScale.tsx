@@ -10,6 +10,7 @@ import { RETURN_MS, useScaleScroll } from "./useScaleScroll";
 import {
   centreLineScale,
   LINE_MIN_WIDTH_REM,
+  LINE_SMOOTH_MS,
   overlapsPin,
   pinSideFor,
   SCALE_NOTES,
@@ -66,6 +67,7 @@ export function PitchScale({
         style={{
           width: `${LINE_MIN_WIDTH_REM}rem`,
           transform: `translateX(-50%) scaleX(${lineScale})`,
+          transition: `background-color 180ms ease, transform ${LINE_SMOOTH_MS}ms ease-out`,
         }}
         aria-hidden="true"
       />

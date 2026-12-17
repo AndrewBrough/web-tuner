@@ -39,9 +39,7 @@
   background: var(--color-warning);
   /* Widened inline by how far off pitch we are (centreLineScale). */
   transform: translateX(-50%);
-  transition:
-    background-color 180ms ease,
-    transform 120ms ease-out;
+  /* transition is set inline from LINE_SMOOTH_MS. */
 }
 
 .inTune {
