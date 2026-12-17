@@ -57,7 +57,7 @@ export function TuningDialogs({
       />
       <NameTuningModal
         open={open === "name"}
-        title="Custom tuning"
+        title="New tuning"
         defaultName={`Custom ${customCount + 1}`}
         takenNames={names}
         baseOptions={tunings}
