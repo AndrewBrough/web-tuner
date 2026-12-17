@@ -54,19 +54,25 @@ export function overlapsPin(x: number, side: PinSide, width: number) {
 
 /** Centre line width inside the in-tune window, in rem (7px). */
 export const LINE_MIN_WIDTH_REM = 0.4375;
-/** Centre line width at LINE_WIDEST_CENTS or more off pitch, in rem. */
-export const LINE_MAX_WIDTH_REM = 2.1875;
+/** Widest centre line as a share of the scale's width: phones / desktop. */
+const LINE_MAX_SHARE_MOBILE = 1;
+const LINE_MAX_SHARE_DESKTOP = 0.5;
+/** Scale widths from here up count as desktop. Matches the CSS breakpoint. */
+const DESKTOP_MIN_PX = 768;
 /** Cents off at which the centre line reaches its widest. */
 const LINE_WIDEST_CENTS = 50;
 
 /**
  * Horizontal scale for the centre line (drawn at LINE_MIN_WIDTH_REM):
- * 1 inside the in-tune window, growing linearly to the max width at
- * LINE_WIDEST_CENTS or more.
+ * 1 inside the in-tune window, growing linearly until at LINE_WIDEST_CENTS
+ * or more it covers its max share of the scale's width.
  */
-export function centreLineScale(cents: number) {
+export function centreLineScale(cents: number, scaleWidth: number) {
   const off = Math.abs(cents) - IN_TUNE_CENTS;
-  if (!(off > 0)) return 1;
+  if (!(off > 0) || !scaleWidth) return 1;
+  const share =
+    scaleWidth >= DESKTOP_MIN_PX ? LINE_MAX_SHARE_DESKTOP : LINE_MAX_SHARE_MOBILE;
+  const maxScale = Math.max((scaleWidth * share) / (LINE_MIN_WIDTH_REM * 16), 1);
   const t = Math.min(off / (LINE_WIDEST_CENTS - IN_TUNE_CENTS), 1);
-  return 1 + t * (LINE_MAX_WIDTH_REM / LINE_MIN_WIDTH_REM - 1);
+  return 1 + t * (maxScale - 1);
 }

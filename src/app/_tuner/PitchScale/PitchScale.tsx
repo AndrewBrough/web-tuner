@@ -49,7 +49,10 @@ export function PitchScale({
   const offset = width / 2 - xForMidi(centreMidi);
   const focused = strings[focusedIndex];
   const pinSide = pinSideFor(xForMidi(focused.midi) + offset, width);
-  const lineScale = centreLineScale(centsBetween(frequency, focused.frequency));
+  const lineScale = centreLineScale(
+    centsBetween(frequency, focused.frequency),
+    width,
+  );
   const tuningMidis = new Set(strings.map((guitarString) => guitarString.midi));
 
   return (
